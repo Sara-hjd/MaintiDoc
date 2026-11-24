@@ -1,0 +1,22 @@
+# PGVector (PostgreSQL + extension vector) dédié à MaintiDoc.
+# Port hôte 5433 pour ne pas entrer en conflit avec un éventuel Postgres local sur 5432.
+services:
+  pgvector:
+    image: pgvector/pgvector:pg17
+    container_name: maintidoc-pgvector
+    environment:
+      POSTGRES_USER: maintidoc
+      POSTGRES_PASSWORD: maintidoc
+      POSTGRES_DB: maintidoc
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc -d maintidoc"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
