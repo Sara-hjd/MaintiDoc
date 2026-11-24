@@ -28,3 +28,6 @@ logs/*.log
 
 # OS
 .DS_Store
+
+# Tests
+.pytest_cache/
