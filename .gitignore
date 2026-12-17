@@ -42,3 +42,4 @@ logs/train_reranker_v*/
 logs/*.json
 data/gmao.db
 data/workflow.db*
+data/api.db
