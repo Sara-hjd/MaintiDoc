@@ -36,3 +36,9 @@ logs/*.log
 models/
 data/uploads/
 data/corpus/figures/
+
+# Journaux d'entraînement et d'évaluation
+logs/train_reranker_v*/
+logs/*.json
+data/gmao.db
+data/workflow.db*
