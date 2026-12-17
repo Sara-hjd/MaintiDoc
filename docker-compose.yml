@@ -1,5 +1,34 @@
-# PGVector (PostgreSQL + extension vector) dédié à MaintiDoc.
-# Port hôte 5433 pour ne pas entrer en conflit avec un éventuel Postgres local sur 5432.
+# MaintiDoc — déploiement complet (L4.3).
+#
+#   docker compose up -d pgvector              # base seule (développement local)
+#   docker compose --profile app up -d --build # base + API + interface web + bot Telegram
+#
+# Prérequis sur l'hôte : Ollama démarré (qwen3-vl:8b-instruct), modèles téléchargés dans ./models
+# (bash scripts/download_models.sh), fichier .env complété (voir .env.example).
+# Ollama reste sur l'hôte : il utilise le GPU, inaccessible depuis un conteneur sous macOS.
+
+x-app: &app
+  build: .
+  image: maintidoc:4.0
+  env_file: .env
+  environment:
+    PG_HOST: pgvector
+    PG_PORT: "5432"
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    TEXT_EMBED_MODEL: models/bge-m3
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ./data:/app/data
+    - ./models:/app/models:ro
+    - ./logs:/app/logs
+    # cache HuggingFace de l'hôte (poids CLIP open_clip), en lecture seule
+    - ${HF_CACHE:-~/.cache/huggingface}:/home/maintidoc/.cache/huggingface:ro
+  depends_on:
+    pgvector:
+      condition: service_healthy
+  restart: unless-stopped
+
 services:
   pgvector:
     image: pgvector/pgvector:pg17
@@ -17,6 +46,41 @@ services:
       test: ["CMD-SHELL", "pg_isready -U maintidoc -d maintidoc"]
       interval: 5s
       retries: 10
+
+  api:
+    <<: *app
+    profiles: [app]
+    container_name: maintidoc-api
+    ports:
+      - "127.0.0.1:8010:8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/health')"]
+      interval: 15s
+      retries: 10
+
+  web:
+    <<: *app
+    profiles: [app]
+    container_name: maintidoc-web
+    command: ["streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
+              "--server.headless", "true"]
+    ports:
+      - "127.0.0.1:8501:8501"
+
+  bot:
+    <<: *app
+    profiles: [app]
+    container_name: maintidoc-bot
+    command: ["python", "-m", "bot.telegram_bot"]
+    environment:   # (remplace le bloc hérité : on répète les valeurs communes)
+      PG_HOST: pgvector
+      PG_PORT: "5432"
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      TEXT_EMBED_MODEL: models/bge-m3
+      MAINTIDOC_API_URL: http://api:8010
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:
