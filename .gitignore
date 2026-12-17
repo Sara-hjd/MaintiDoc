@@ -31,3 +31,8 @@ logs/*.log
 
 # Tests
 .pytest_cache/
+
+# Modèles téléchargés / fine-tunés (volumineux)
+models/
+data/uploads/
+data/corpus/figures/

@@ -33,7 +33,8 @@ from ingestion.vector_stores import get_clip_store, get_text_store
 log = logging.getLogger(__name__)
 
 # Métadonnées non injectées dans le texte embarqué / envoyé au LLM
-_HIDDEN_KEYS = ["doc_id", "image_path", "table_path", "kind", "width", "height", "title"]
+_HIDDEN_KEYS = ["doc_id", "image_path", "table_path", "kind", "width", "height",
+                "access_level", "version", "date", "file", "doc_type"]
 
 
 @dataclass
@@ -49,7 +50,7 @@ class IngestionReport:
 
 def _base_meta(parsed: ParsedPDF, page: int, type_: str) -> dict:
     return {"doc_id": parsed.doc_id, "source": parsed.source, "title": parsed.title,
-            "page": page, "type": type_}
+            "page": page, "type": type_, **parsed.extra}
 
 
 def _attach(node: TextNode, doc_id: str) -> TextNode:
@@ -102,12 +103,16 @@ def ingest_pdf(
     pdf_path: str | Path,
     describe_images: bool = True,
     progress: Callable[[str, float], None] | None = None,
+    extra_metadata: dict | None = None,
 ) -> IngestionReport:
     settings.ensure_dirs()
     say = progress or (lambda msg, frac: log.info("[%3.0f%%] %s", frac * 100, msg))
 
     say("Extraction du PDF (texte, tableaux, images)…", 0.05)
     parsed = parse_pdf(pdf_path, settings.image_dir, settings.table_dir)
+    parsed.extra = dict(extra_metadata or {})
+    if parsed.extra.get("title"):
+        parsed.title = parsed.extra.pop("title")
 
     described = 0
     if describe_images and parsed.images:

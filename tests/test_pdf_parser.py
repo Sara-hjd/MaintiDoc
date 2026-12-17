@@ -64,3 +64,22 @@ def test_pseudo_tool_calls_are_stripped():
 
     txt = 'Réponse.\n<function-call>\n{"name": "x", "arguments": {}}\n</function-call>'
     assert _clean(txt) == "Réponse."
+
+
+CORPUS = Path(__file__).resolve().parents[1] / "data" / "corpus" / "pdf"
+
+
+@pytest.mark.skipif(not (CORPUS / "DEP-CMP.pdf").exists(), reason="corpus fictif non généré")
+def test_text_banner_is_not_a_figure(tmp_path):
+    """Régression : l'encadré d'avertissement (bandeau rouge) ne doit pas être extrait comme figure."""
+    p = parse_pdf(CORPUS / "DEP-CMP.pdf", tmp_path / "img", tmp_path / "tbl")
+    assert p.images == []
+    assert len(p.tables) >= 2
+
+
+@pytest.mark.skipif(not (CORPUS / "MAN-CMP.pdf").exists(), reason="corpus fictif non généré")
+def test_corpus_manual_figures_and_tables(tmp_path):
+    p = parse_pdf(CORPUS / "MAN-CMP.pdf", tmp_path / "img", tmp_path / "tbl")
+    assert len(p.images) == 2  # schéma de principe + panneau de commande
+    assert any("Figure 2" in i.caption for i in p.images)
+    assert any("37 kW" in t.markdown for t in p.tables)
