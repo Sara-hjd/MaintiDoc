@@ -20,6 +20,8 @@ import fitz  # PyMuPDF
 MIN_IMAGE_SIDE = 80          # px : ignore logos/puces
 MIN_FIGURE_AREA_RATIO = 0.02  # part minimale de la page pour une figure vectorielle
 RENDER_DPI = 150
+MAX_FIGURE_ASPECT = 6         # au-delà : bandeau ou encadré de texte, pas une figure
+MIN_FIGURE_STROKES = 6        # un simple cadre (4 traits) n'est pas une figure
 
 CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|Table|Tableau)\s*\d+", re.IGNORECASE)
 
@@ -61,6 +63,7 @@ class ParsedPDF:
     pages: list[PageText] = field(default_factory=list)
     tables: list[ExtractedTable] = field(default_factory=list)
     images: list[ExtractedImage] = field(default_factory=list)
+    extra: dict = field(default_factory=dict)  # métadonnées du catalogue (famille, version, accès…)
 
 
 def file_sha1(path: str | Path) -> str:
@@ -155,8 +158,14 @@ def _extract_vector_figures(page, page_no, out_dir, stem, start_idx, avoid: list
     except Exception:
         return figures
     page_area = page.rect.width * page.rect.height
+    drawings = page.get_drawings()
     for rect in clusters:
         if rect.width * rect.height < MIN_FIGURE_AREA_RATIO * page_area:
+            continue
+        # bandeaux / encadrés de texte : très allongés ou composés de quelques traits seulement
+        if rect.width / max(rect.height, 1) > MAX_FIGURE_ASPECT:
+            continue
+        if sum(1 for d in drawings if fitz.Rect(d["rect"]).intersects(rect)) < MIN_FIGURE_STROKES:
             continue
         if any(rect.intersects(a) and (rect & a).get_area() > 0.5 * rect.get_area() for a in avoid):
             continue  # déjà couvert par un tableau ou une image

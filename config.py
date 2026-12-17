@@ -15,6 +15,13 @@ def _env(name: str, default: str) -> str:
     return os.getenv(name, default)
 
 
+def _model_path(name: str, default: str) -> str:
+    """Nom HuggingFace (ex. BAAI/bge-m3) ou dossier local relatif à la racine (ex. models/bge-m3)."""
+    value = _env(name, default)
+    local = ROOT_DIR / value
+    return str(local) if local.is_dir() else value
+
+
 @dataclass(frozen=True)
 class Settings:
     # Chemins
@@ -36,12 +43,12 @@ class Settings:
 
     # Ollama
     ollama_base_url: str = _env("OLLAMA_BASE_URL", "http://localhost:11434")
-    llm_model: str = _env("LLM_MODEL", "qwen3-vl:8b")
-    vlm_model: str = _env("VLM_MODEL", "qwen3-vl:8b")
+    llm_model: str = _env("LLM_MODEL", "qwen3-vl:8b-instruct")
+    vlm_model: str = _env("VLM_MODEL", "qwen3-vl:8b-instruct")
     llm_temperature: float = float(_env("LLM_TEMPERATURE", "0.1"))
 
     # Embeddings
-    text_embed_model: str = _env("TEXT_EMBED_MODEL", "BAAI/bge-m3")
+    text_embed_model: str = _model_path("TEXT_EMBED_MODEL", "BAAI/bge-m3")
     text_embed_dim: int = int(_env("TEXT_EMBED_DIM", "1024"))
     clip_model: str = _env("CLIP_MODEL", "ViT-B-32")
     clip_pretrained: str = _env("CLIP_PRETRAINED", "laion2b_s34b_b79k")

@@ -52,7 +52,7 @@ def describe_image(image_path: str, caption: str = "") -> str:
         return cache[key]
 
     hint = f"Légende d'origine dans le document : « {caption} »" if caption else ""
-    client = ollama.Client(host=settings.ollama_base_url, timeout=300)
+    client = ollama.Client(host=settings.ollama_base_url, timeout=900)
     try:
         resp = client.chat(
             model=settings.vlm_model,
