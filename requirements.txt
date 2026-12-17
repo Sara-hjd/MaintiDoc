@@ -6,7 +6,11 @@ langchain==1.5.2
 langchain-core==1.8.4
 langchain-ollama==1.2.0
 langgraph==1.2.24
+langgraph-checkpoint-sqlite==3.2.0
 ollama==0.6.3
+
+# --- MCP (étape 3 : serveur et client du service de maintenance)
+mcp==1.30.0
 
 # --- Indexation (LlamaIndex + PGVector)
 llama-index-core==0.14.26
@@ -29,6 +33,10 @@ open-clip-torch==4.2.2
 huggingface-hub==2.4.0
 numpy==2.4.6
 pillow==13.0.0
+
+# --- Fine-tuning du reranker (étape 2)
+datasets==5.2.0
+accelerate==1.16.0
 
 # --- Interface et utilitaires
 streamlit==1.67.0
