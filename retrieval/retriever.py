@@ -21,7 +21,8 @@ from llama_index.core.vector_stores.types import (
 
 from config import settings
 from ingestion.embeddings import clip_embed_text, get_text_embed_model
-from ingestion.vector_stores import get_engine, get_clip_store, get_text_store
+from ingestion.vector_stores import get_clip_store, get_engine, get_text_store
+from retrieval.access import allowed_levels
 
 
 @dataclass
@@ -41,8 +42,14 @@ class Hit:
         return f"{m.get('source', '?')}, p. {m.get('page', '?')} ({label})"
 
 
-def _filters(types: list[str] | None, source: str | None) -> MetadataFilters | None:
+def _filters(types: list[str] | None, source: str | None, role: str | None = None,
+             family: str | None = None) -> MetadataFilters | None:
     fs = []
+    levels = allowed_levels(role)
+    if levels is not None:
+        fs.append(MetadataFilter(key="access_level", value=levels, operator=FilterOperator.IN))
+    if family:
+        fs.append(MetadataFilter(key="family", value=[family, "general"], operator=FilterOperator.IN))
     if types:
         fs.append(MetadataFilter(key="type", value=types, operator=FilterOperator.IN))
     if source:
@@ -59,15 +66,16 @@ def _query(store, embedding: list[float], k: int, filters=None) -> list[Hit]:
 
 
 def search_text(query: str, k: int | None = None, types: list[str] | None = None,
-                source: str | None = None) -> list[Hit]:
+                source: str | None = None, role: str | None = None,
+                family: str | None = None) -> list[Hit]:
     emb = get_text_embed_model().get_query_embedding(query)
-    return _query(get_text_store(), emb, k or settings.top_k, _filters(types, source))
+    return _query(get_text_store(), emb, k or settings.top_k, _filters(types, source, role, family))
 
 
 FIG_REF_RE = re.compile(r"\b(?:figure|fig\.?|schéma|schema)\s*(\d+)", re.IGNORECASE)
 
 
-def _figures_by_number(numbers: list[str], source: str | None) -> list[Hit]:
+def _figures_by_number(numbers: list[str], source: str | None, role: str | None = None) -> list[Hit]:
     """Figures dont la légende commence par « Figure N » (référence explicite dans la question)."""
     conds = " OR ".join(f"metadata_->>'caption' ~* :p{i}" for i in range(len(numbers)))
     params = {f"p{i}": rf"^\s*(figure|fig\.?)\s*{n}\y" for i, n in enumerate(numbers)}
@@ -76,21 +84,26 @@ def _figures_by_number(numbers: list[str], source: str | None) -> list[Hit]:
     if source:
         sql += " AND metadata_->>'source' = :src"
         params["src"] = source
+    levels = allowed_levels(role)
+    if levels is not None:
+        sql += " AND metadata_->>'access_level' = ANY(:levels)"
+        params["levels"] = levels
     with get_engine().connect() as conn:
         rows = conn.execute(sa_text(sql), params).all()
     return [Hit(text=r[0], score=1.0, metadata=dict(r[1])) for r in rows]
 
 
-def search_images(query: str, k: int = 3, source: str | None = None) -> list[Hit]:
+def search_images(query: str, k: int = 3, source: str | None = None, role: str | None = None,
+                  family: str | None = None) -> list[Hit]:
     """Fusion Reciprocal Rank Fusion entre CLIP et descriptions textuelles.
 
     Si la question cite explicitement « figure N », les figures dont la légende
     correspond sont placées en tête.
     """
-    clip_hits = _query(get_clip_store(), clip_embed_text(query), k * 2, _filters(None, source))
-    desc_hits = search_text(query, k * 2, types=["image"], source=source)
+    clip_hits = _query(get_clip_store(), clip_embed_text(query), k * 2, _filters(None, source, role, family))
+    desc_hits = search_text(query, k * 2, types=["image"], source=source, role=role, family=family)
     numbers = FIG_REF_RE.findall(query)
-    explicit = _figures_by_number(numbers, source) if numbers else []
+    explicit = _figures_by_number(numbers, source, role) if numbers else []
 
     fused: dict[str, tuple[float, Hit]] = {}
     for h in explicit:
@@ -105,6 +118,13 @@ def search_images(query: str, k: int = 3, source: str | None = None) -> list[Hit
             fused[key] = ((prev[0] if prev else 0.0) + score, best_hit)
     ranked = sorted(fused.values(), key=lambda x: x[0], reverse=True)[:k]
     return [Hit(text=h.text, score=s, metadata=h.metadata) for s, h in ranked]
+
+
+def search_similar_images(image_path: str, k: int = 3, role: str | None = None) -> list[Hit]:
+    """Recherche image -> image (CLIP) : retrouve les figures du corpus qui ressemblent à une photo."""
+    from ingestion.embeddings import clip_embed_images
+
+    return _query(get_clip_store(), clip_embed_images([image_path])[0], k, _filters(None, None, role))
 
 
 def format_context(hits: list[Hit], start: int = 1) -> str:
