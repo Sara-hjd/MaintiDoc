@@ -68,15 +68,23 @@ with st.sidebar:
     st.subheader("2. Documents indexés")
     docs = _list_docs()
     if docs:
-        for d in docs:
-            st.markdown(f"- **{d['source']}**  \n  {d['n_text']} passages · "
-                        f"{d['n_table']} tableaux · {d['n_image']} figures")
+        with st.expander(f"{len(docs)} document(s)", expanded=len(docs) <= 3):
+            for d in docs:
+                st.markdown(f"- **{d['source']}**  \n  {d['n_text']} passages · "
+                            f"{d['n_table']} tableaux · {d['n_image']} figures")
     else:
         st.info("Aucun document indexé (PGVector démarré ? `docker compose up -d`).")
 
     st.subheader("3. Mode de réponse")
-    mode = st.radio("Mode", ["Agent LangChain (outils)", "RAG simple"], label_visibility="collapsed")
-    show_steps = st.checkbox("Afficher le raisonnement de l'agent (outils appelés)", value=True)
+    mode = st.radio("Mode", ["Assistant V2 (texte + photo)", "Agent LangChain (outils)", "RAG simple"],
+                    label_visibility="collapsed")
+    show_steps = st.checkbox("Afficher le détail (outils, requêtes, durées)", value=True)
+    from retrieval.access import ROLE_LEVELS
+    role = st.selectbox("Rôle de l'utilisateur (droits d'accès)", list(ROLE_LEVELS), index=1,
+                        help="Mode V2 : les documents d'un niveau non autorisé ne sont jamais transmis au LLM.")
+    rerank_choice = st.selectbox("Reranker (V2)", ["adapted", "base", "none"],
+                                 format_func={"adapted": "Adapté (fine-tuné MaintiDoc)",
+                                              "base": "Initial (mMiniLM mMARCO)", "none": "Aucun"}.get)
 
     if st.button("Nouvelle conversation", use_container_width=True):
         st.session_state.thread_id = str(uuid.uuid4())
@@ -116,9 +124,42 @@ def _render_steps(steps: list[dict]) -> None:
             st.caption(s["output"][:600] + ("…" if len(s["output"]) > 600 else ""))
 
 
+CONF_BADGE = {"élevée": "🟢 Confiance élevée", "moyenne": "🟠 Confiance moyenne", "faible": "🔴 Confiance faible"}
+
+
+def _render_v2(v2: dict) -> None:
+    """Éléments propres à la sortie structurée V2 (MaintiDocAnswer)."""
+    a = v2["answer"]
+    if a["needs_clarification"]:
+        st.warning(f"❓ **Clarification nécessaire** : {a['clarification_question']}")
+    st.caption(CONF_BADGE.get(a["confidence"], a["confidence"])
+               + (f" · famille : {v2['family']} ({v2['family_evidence']})" if v2.get("family") else ""))
+    if a["safety_notes"]:
+        st.info("🦺 **Sécurité** : " + " · ".join(a["safety_notes"]))
+    if a["uncertainties"]:
+        with st.expander(f"⚠️ Incertitudes ({len(a['uncertainties'])})"):
+            for u in a["uncertainties"]:
+                st.markdown(f"- {u}")
+    if a["citations"]:
+        with st.expander(f"🔖 Citations ({len(a['citations'])})"):
+            for c in a["citations"]:
+                st.markdown(f"- **[{c['source_id']}]** « {c['quote']} »")
+    if show_steps:
+        with st.expander("🔎 Détail du pipeline V2"):
+            if v2.get("analysis"):
+                st.markdown(f"**Analyse de la photo (VLM)** : {v2['analysis_summary']}")
+                st.json(v2["analysis"], expanded=False)
+            st.markdown("**Requêtes** : " + " · ".join(f"`{q}`" for q in v2["queries"]))
+            st.markdown(f"**Reranker** : `{v2['reranker']}` · **rôle** : `{v2['role']}` · **durées** : {v2['timings']}")
+
+
 def _render_message(msg: dict) -> None:
     with st.chat_message(msg["role"]):
+        if msg.get("photo") and Path(msg["photo"]).exists():
+            st.image(msg["photo"], width=320)
         st.markdown(msg["content"])
+        if msg.get("v2"):
+            _render_v2(msg["v2"])
         if msg["role"] == "assistant":
             imgs = [s["metadata"]["image_path"] for s in msg.get("sources", [])
                     if s["metadata"].get("type") == "image"
@@ -132,20 +173,42 @@ def _render_message(msg: dict) -> None:
 
 # ----------------------------------------------------------------- chat
 st.header("Posez une question sur vos documents techniques")
-st.caption("Exemples : *Qu'est-ce que le multi-head attention ?* · *Montre-moi le schéma de "
-           "l'architecture du Transformer* · *Quel score BLEU obtient le Transformer big en EN-DE ?*")
+st.caption("Exemples : *Que signifie le code E02 sur le compresseur ?* · *Voyant orange clignotant sur la "
+           "pompe, que faire ?* · *Couple de serrage du couvercle du séparateur ?* · ou joignez une photo du panneau.")
+
+photo_file = None
+if mode.startswith("Assistant V2"):
+    photo_file = st.file_uploader("📷 Photo de l'équipement (optionnelle, jointe à la prochaine question)",
+                                  type=["jpg", "jpeg", "png"], key=f"photo_{len(st.session_state.history)}")
 
 for m in st.session_state.history:
     _render_message(m)
 
 question = st.chat_input("Votre question…")
 if question:
-    st.session_state.history.append({"role": "user", "content": question})
+    photo_path = None
+    if photo_file is not None:
+        photos_dir = settings.root_dir / "data" / "uploads"
+        photos_dir.mkdir(parents=True, exist_ok=True)
+        photo_path = str(photos_dir / f"{uuid.uuid4().hex[:8]}_{Path(photo_file.name).name}")
+        Path(photo_path).write_bytes(photo_file.getbuffer())
+    st.session_state.history.append({"role": "user", "content": question, "photo": photo_path})
     _render_message(st.session_state.history[-1])
     _warmup()
     with st.spinner("Recherche dans la documentation et génération…"):
         try:
-            if mode.startswith("Agent"):
+            if mode.startswith("Assistant V2"):
+                from llm.multimodal_rag import answer_v2
+                from llm.photo_analyzer import summary
+                r = answer_v2(question, photo_path=photo_path, role=role, rerank_model=rerank_choice)
+                msg = {"role": "assistant", "content": r.answer.answer, "steps": [],
+                       "sources": [{"text": h.text, "score": h.score, "metadata": h.metadata} for h in r.sources],
+                       "v2": {"answer": r.answer.model_dump(), "family": r.family,
+                              "family_evidence": r.family_evidence, "queries": r.queries,
+                              "timings": r.timings, "reranker": rerank_choice, "role": role,
+                              "analysis": r.analysis.model_dump() if r.analysis else None,
+                              "analysis_summary": summary(r.analysis) if r.analysis else ""}}
+            elif mode.startswith("Agent"):
                 from agent.agent import ask
                 res = ask(question, thread_id=st.session_state.thread_id)
                 msg = {"role": "assistant", "content": res.answer, "sources": res.sources,
