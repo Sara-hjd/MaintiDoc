@@ -38,6 +38,13 @@ pillow==13.0.0
 datasets==5.2.0
 accelerate==1.16.0
 
+# --- Backend et bot (étape 4)
+fastapi==0.168.1
+uvicorn==0.54.0
+python-multipart==0.0.36
+python-telegram-bot==22.8
+httpx==0.28.1
+
 # --- Interface et utilitaires
 streamlit==1.67.0
 python-dotenv==1.2.4
