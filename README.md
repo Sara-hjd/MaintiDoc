@@ -54,7 +54,7 @@ cp .env.example .env
 docker compose up -d
 
 # 4. Modèle Qwen (LLM + VLM)
-ollama pull qwen3-vl:8b
+ollama pull qwen3-vl:8b-instruct   # version sans « raisonnement » : ~10× plus rapide
 ```
 
 Les modèles d'embeddings (bge-m3, CLIP) sont téléchargés depuis HuggingFace au premier lancement.
@@ -76,10 +76,37 @@ python -m scripts.ask --rag "Quel score BLEU obtient le Transformer big en angla
 python -m pytest -q
 ```
 
+## Étape 2 — V2 : texte + photo, reranker adapté
+
+Corpus **fictif** de démonstration (2 familles : compresseur AERIS CV-37, pompe HYDRA PC-80 ;
+30 documents, schémas, panneaux à voyants, tableaux de codes), généré de façon reproductible.
+
+```bash
+# Modèles HuggingFace (bge-m3 + reranker) via curl, dans ./models
+bash scripts/download_models.sh            # puis TEXT_EMBED_MODEL=models/bge-m3 dans .env
+
+# Corpus fictif + indexation (métadonnées : famille, version, niveau d'accès)
+python -m corpus.build
+python -m scripts.ingest_corpus --reset --with-demo
+
+# Jeu de données d'adaptation, entraînement et comparaison des rerankers
+python -m scripts.build_dataset --version 1          # ~1 000 exemples vérifiés
+python -m scripts.review_dataset --version 1 --n 30  # contrôle manuel d'un échantillon
+python -m scripts.train_reranker --dataset-version 1 # -> models/reranker-maintidoc-vN
+python -m scripts.evaluate_retrieval --dataset-version 1   # -> docs/RAPPORT_METRIQUES_ETAPE2.md
+
+# Application V2 sur les photos de test (-> docs/EXEMPLES_V2.md)
+python -m scripts.evaluate_photos
+```
+
+Dans l'interface, le mode **Assistant V2 (texte + photo)** accepte une photo du panneau, un rôle
+(droits d'accès) et le choix du reranker ; la réponse affiche citations, confiance, incertitudes,
+consignes de sécurité et, si la photo est ambiguë, une demande de clarification.
+
 ## État du projet
 
 - Étape 0 : initialisation ✅
 - Partie I : RAG multimodal agentique ✅ (voir la note technique)
-- Étape 2 : multimodalité avancée et fine-tuning du reranker — à faire
+- Étape 2 : multimodalité (photos), reranker adapté, sorties structurées ✅ (voir [docs/NOTE_TECHNIQUE_ETAPE2.md](docs/NOTE_TECHNIQUE_ETAPE2.md))
 - Étape 3 : orchestration LangGraph + serveur MCP + validation humaine des tickets — à faire
 - Étape 4 : bot Telegram/Discord, sécurité, Docker Compose complet — à faire
