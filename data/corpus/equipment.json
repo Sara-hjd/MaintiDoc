@@ -1,0 +1,42 @@
+[
+  {
+    "equipment_id": "CMP-101",
+    "site": "Atelier usinage",
+    "serial": "CV37-21-0458",
+    "firmware": "2.0",
+    "family": "compresseur",
+    "model": "AERIS CV-37"
+  },
+  {
+    "equipment_id": "CMP-102",
+    "site": "Atelier peinture",
+    "serial": "CV37-23-0712",
+    "firmware": "2.1",
+    "family": "compresseur",
+    "model": "AERIS CV-37"
+  },
+  {
+    "equipment_id": "PMP-201",
+    "site": "Station de relevage",
+    "serial": "PC80-22-1103",
+    "firmware": "1.4",
+    "family": "pompe",
+    "model": "HYDRA PC-80"
+  },
+  {
+    "equipment_id": "PMP-202",
+    "site": "Circuit de refroidissement",
+    "serial": "PC80-22-1104",
+    "firmware": "1.4",
+    "family": "pompe",
+    "model": "HYDRA PC-80"
+  },
+  {
+    "equipment_id": "PMP-203",
+    "site": "Tour aéroréfrigérante",
+    "serial": "PC80-24-1530",
+    "firmware": "1.5",
+    "family": "pompe",
+    "model": "HYDRA PC-80"
+  }
+]

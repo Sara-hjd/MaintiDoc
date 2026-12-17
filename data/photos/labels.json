@@ -1,0 +1,57 @@
+[
+  {
+    "file": "cmp_warn_fixe_A05.jpg",
+    "family": "compresseur",
+    "led": "orange fixe",
+    "code": "A05"
+  },
+  {
+    "file": "cmp_warn_clignotant_A01.jpg",
+    "family": "compresseur",
+    "led": "orange clignotant",
+    "code": "A01"
+  },
+  {
+    "file": "cmp_fault_E02.jpg",
+    "family": "compresseur",
+    "led": "rouge fixe",
+    "code": "E02"
+  },
+  {
+    "file": "cmp_fault_clignotant_E09.jpg",
+    "family": "compresseur",
+    "led": "rouge clignotant",
+    "code": "E09"
+  },
+  {
+    "file": "cmp_marche_normale.jpg",
+    "family": "compresseur",
+    "led": "vert fixe",
+    "code": null
+  },
+  {
+    "file": "pmp_alarm_W03.jpg",
+    "family": "pompe",
+    "led": "orange fixe",
+    "code": "W03"
+  },
+  {
+    "file": "pmp_trip_P01.jpg",
+    "family": "pompe",
+    "led": "rouge fixe",
+    "code": "P01"
+  },
+  {
+    "file": "pmp_trip_clignotant_P07.jpg",
+    "family": "pompe",
+    "led": "rouge clignotant",
+    "code": "P07"
+  },
+  {
+    "file": "ambigu_voyant_orange.jpg",
+    "family": null,
+    "led": "orange",
+    "code": null,
+    "ambiguous": true
+  }
+]
