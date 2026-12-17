@@ -1,0 +1,246 @@
+{
+ "MAN-CMP:spec:0": [
+  "Quel est le niveau de puissance du moteur de l'AERIS CV-37 ?",
+  "Combien de kilowatts développe le moteur de ce compresseur ?"
+ ],
+ "MAN-CMP:spec:1": [
+  "Quel est le voltage d'alimentation utilisé pour ce compresseur ?",
+  "Quelle est la tension électrique de l'AERIS CV-37 ?"
+ ],
+ "MAN-CMP:spec:2": [
+  "Quel est le niveau de pression maximal autorisé sur le compresseur ?",
+  "À quelle pression le système fonctionne-t-il en service normal ?"
+ ],
+ "MAN-CMP:spec:3": [
+  "Quel est le niveau de décharge usine pour ce compresseur ?",
+  "Quelle pression est réglée à la fabrication pour le décharge ?"
+ ],
+ "MAN-CMP:spec:4": [
+  "Quel volume d'air libre fournit le compresseur à 8 bar ?",
+  "Combien de mètre cube par minute délivre ce compresseur à 8 bar ?"
+ ],
+ "MAN-CMP:spec:5": [
+  "Combien de litres d'huile contient le compresseur ?",
+  "Quelle capacité d'huile est prévue pour l'AERIS CV-37 ?"
+ ],
+ "MAN-CMP:spec:6": [
+  "Quelle sorte d'huile doit-on utiliser dans ce compresseur ?",
+  "Quel est le type d'huile recommandé pour le modèle CV-37 ?"
+ ],
+ "MAN-CMP:spec:7": [
+  "Quel est le niveau de température normale de l'huile ?",
+  "Entre quelles températures l'huile fonctionne-t-elle en service normal ?"
+ ],
+ "MAN-CMP:spec:8": [
+  "Quelle température extérieure maximum tolère l'AERIS CV-37 ?",
+  "À quelle température ambiante peut-on utiliser ce compresseur ?"
+ ],
+ "MAN-CMP:spec:9": [
+  "Quel niveau sonore produit le compresseur à 1 mètre ?",
+  "Combien de décibels émet le CV-37 à distance de 1 mètre ?"
+ ],
+ "MAN-CMP:spec:10": [
+  "Quel poids total a ce compresseur ?",
+  "Combien de kilogrammes pèse l'AERIS CV-37 ?"
+ ],
+ "MAN-CMP:led:11": [
+  "Quand le voyant POWER reste allumé fixe, cela signifie quoi ?",
+  "Le voyant vert POWER fixe indique-t-il une tension normale ?"
+ ],
+ "MAN-CMP:led:12": [
+  "Quel est l'état lorsque le voyant RUN est fixe ?",
+  "Le voyant RUN fixe signifie-t-il que le moteur tourne ?"
+ ],
+ "MAN-CMP:led:13": [
+  "Quel est le statut quand le voyant RUN clignote ?",
+  "Le voyant RUN clignotant indique-t-il un arrêt temporaire ?"
+ ],
+ "MAN-CMP:led:14": [
+  "Quel est le signal quand le voyant WARN est fixe ?",
+  "Le voyant orange WARN fixe signifie-t-il une maintenance préventive ?"
+ ],
+ "MAN-CMP:led:15": [
+  "Quel est l'état lorsque le voyant WARN clignote ?",
+  "Le voyant WARN clignotant indique-t-il un avertissement de fonctionnement ?"
+ ],
+ "MAN-CMP:led:16": [
+  "Est-ce que le voyant rouge FAULT reste stable sans clignoter ?",
+  "Dois-je réarmer le compresseur après avoir fixé la cause ?"
+ ],
+ "MAN-CMP:led:17": [
+  "Le voyant FAULT rouge clignote-t-il sans arrêt ?",
+  "Après avoir vérifié, est-ce qu'il faut débloquer le bouton d'arrêt d'urgence ?"
+ ],
+ "DEP-CMP:code:18": [
+  "La température de l'huile dépasse-t-elle 100 degrés ?",
+  "Qu'est-ce qu'il faut contrôler d'abord : la ventilation ou le niveau d'huile ?"
+ ],
+ "DEP-CMP:code:19": [
+  "La pression d'aspiration est-elle plus élevée que 50 mbar ?",
+  "Dois-je remplacer la cartouche du filtre avec la référence AE-FA-3700 ?"
+ ],
+ "DEP-CMP:code:20": [
+  "La chute de pression du séparateur est-elle au-dessus de 1 bar ?",
+  "Est-ce qu'il faut planifier le remplacement de l'élément séparateur ?"
+ ],
+ "DEP-CMP:code:21": [
+  "Le compteur de maintenance est-il arrivé à 2 000 ou 4 000 heures ?",
+  "Dois-je réinitialiser le compteur après avoir fait les opérations ?"
+ ],
+ "DEP-CMP:code:22": [
+  "La tension d'alimentation est-elle inférieure à 360 volts ?",
+  "Dois-je faire vérifier la tension par un électricien avant de contrôler les connexions ?"
+ ],
+ "DEP-CMP:code:23": [
+  "La pression de refoulement dépasse-t-elle 10,5 bar ?",
+  "Est-ce qu'il faut vérifier que les vannes du réseau d'air sont ouvertes ?"
+ ],
+ "DEP-CMP:code:24": [
+  "La température de l'huile est-elle au-dessus de 110°C ?",
+  "Dois-je attendre 30 minutes avant d'intervenir sur le compresseur ?"
+ ],
+ "DEP-CMP:code:25": [
+  "Le relais thermique du moteur principal a-t-il sauté ?",
+  "Dois-je consigner le compresseur selon la procédure PR-CMP-01 ?"
+ ],
+ "DEP-CMP:code:26": [
+  "Les phases sont-elles inversées lors de la mise sous tension ?",
+  "Est-ce qu'il faut éviter de démarrer le compresseur si les phases sont inversées ?"
+ ],
+ "DEP-CMP:code:27": [
+  "Le signal du capteur PT1 est-il en dehors de 4-20 mA ?",
+  "Dois-je vérifier le connecteur du capteur PT1 avant de mesurer le signal ?"
+ ],
+ "DEP-CMP:code:28": [
+  "La sonde TT1 est-elle en court-circuit ou coupée ?",
+  "Dois-je vérifier la résistance de la sonde à 100°C ?"
+ ],
+ "DEP-CMP:code:29": [
+  "La protection thermique du moteur du ventilateur est-elle activée ?",
+  "Est-ce qu'il faut vérifier que l'hélice tourne librement ?"
+ ],
+ "DEP-CMP:code:30": [
+  "Le flotteur de niveau minimum est-il enclenché ?",
+  "Dois-je chercher des fuites sur le circuit d'huile avant de compléter le niveau ?"
+ ],
+ "DEP-CMP:code:32": [
+  "Pourquoi l'arrêt de sécurité s'est-il activé sur l'AERIS CV-37 ?",
+  "Comment libérer le bouton d'arrêt d'urgence sur le compresseur ?"
+ ],
+ "PM-CMP:plan:33": [
+  "Comment observer le niveau d'huile avec l'affichage sur le compresseur ?",
+  "Quelle fréquence utilisez-vous pour vérifier le niveau d'huile sur l'AERIS CV-37 ?"
+ ],
+ "PM-CMP:plan:34": [
+  "As-tu vidé les résidus du compresseur AERIS CV-37 ce matin ?",
+  "Tu as débarrassé manuellement les gouttes de condensation sur l'AERIS CV-37 aujourd'hui ?"
+ ],
+ "PM-CMP:plan:35": [
+  "As-tu regardé l'afficheur pour confirmer qu'il n'y a pas d'alerte sur l'AERIS CV-37 ?",
+  "Tu as contrôlé l'écran du compresseur AERIS CV-37 pour s'assurer qu'il n'y a pas de messages aujourd'hui ?"
+ ],
+ "PM-CMP:plan:38": [
+  "À quelle fréquence faut-il changer la cartouche du filtre d'air sur le compresseur AERIS CV-37 ?",
+  "Quand est-ce qu'on doit remplacer la cartouche du filtre à air (AE-FA-3700) sur le compresseur AERIS CV-37 ?"
+ ],
+ "PM-CMP:plan:39": [
+  "À quelle fréquence faut-il changer le filtre d'huile (AE-FH-3700) sur le compresseur AERIS CV-37 ?",
+  "Quand est-ce qu'on doit remplacer le filtre à huile (AE-FH-3700) sur le compresseur AERIS CV-37 ?"
+ ],
+ "PM-CMP:plan:42": [
+  "À quelle fréquence faut-il remplacer le séparateur AE-SEP-3700 sur le CV-37 ?",
+  "Quand changer ce composant de séparation sur le compresseur CV-37 ?"
+ ],
+ "PM-CMP:plan:43": [
+  "À quelle fréquence doit-on vérifier la valve de sûreté sur le CV-37 ?",
+  "Quand contrôler l'organe de sécurité sur le compresseur CV-37 ?"
+ ],
+ "PM-CMP:plan:44": [
+  "As-tu vérifié que les câbles électriques sont bien serrés sur le compresseur AERIS CV-37 ?",
+  "Est-ce que les bornes électriques du compresseur AERIS CV-37 sont correctement fixées ?"
+ ],
+ "PM-CMP:plan:45": [
+  "As-tu remplacé le kit de la vanne d'admission sur le compresseur AERIS CV-37 ?",
+  "Est-ce que le kit de régulation d'entrée a été remplacé sur le compresseur AERIS CV-37 ?"
+ ],
+ "PM-CMP:plan:48": [
+  "T'as vérifié le réservoir pressurisé de l'AERIS CV-37 pour respecter les normes réglementaires ?",
+  "Est-ce que le réservoir à pression a été inspecté selon les réglementations ?"
+ ],
+ "PM-CMP:plan:49": [
+  "As-tu testé le frein d'urgence sur l'AERIS CV-37 ?",
+  "Est-ce que la sécurité d'urgence du compresseur fonctionne correctement ?"
+ ],
+ "NOM-CMP:part:50": [
+  "Quel est l'élément de filtration d'air à remplacer sur le CV-37 après 2000h ?",
+  "Quelle est la pièce AE-FA-3700 à changer sur le compresseur AERIS CV-37 après 2000 heures ?"
+ ],
+ "NOM-CMP:part:51": [
+  "Quel est le filtre d'huile à fixer sur le CV-37 après 2000h ?",
+  "Quelle est la pièce AE-FH-3700 à remplacer sur le compresseur AERIS CV-37 après 2000 heures ?"
+ ],
+ "NOM-CMP:part:52": [
+  "Quand faut-il changer l'élément qui sépare l'huile dans le CV-37 ?",
+  "Combien d'heures avant de remplacer la pièce de séparation de l'huile ?"
+ ],
+ "NOM-CMP:part:53": [
+  "Quand remplacer l'huile S-46 sur le CV-37 ?",
+  "À quelle fréquence changer le bidon de 20L d'huile ?"
+ ],
+ "NOM-CMP:part:54": [
+  "Quand remplacer le kit pour réparer la vanne d'admission sur le CV-37 ?",
+  "À quelle fréquence remplacer le kit de réparation de la vanne d'admission ?"
+ ],
+ "NOM-CMP:part:55": [
+  "Quand remplacer le capteur de pression si il ne marche plus sur le CV-37 ?",
+  "À quelle condition remplacer le capteur de pression sur le CV-37 ?"
+ ],
+ "NOM-CMP:part:58": [
+  "Quand faut-il remplacer le kit de joints du bloc vis sur le compresseur AERIS CV-37 ?",
+  "Quelle fréquence appliquer pour changer les joints du bloc vis sur le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-01:procedure:60": [
+  "Quand sécuriser le compresseur AERIS CV-37 avant de commencer ?",
+  "Quelle étape suivre pour mettre le compresseur AERIS CV-37 en sécurité avant toute intervention ?"
+ ],
+ "PR-CMP-01:step:61": [
+  "Quel bouton appuyer pour couper le compresseur ?",
+  "Combien de temps rester à vide après avoir éteint le compresseur pour qu'il s'arrête ?"
+ ],
+ "PR-CMP-01:step:62": [
+  "Quel geste faire pour débloquer Q0 et le verrouiller en position O ?",
+  "Comment ouvrir et cadenasser le sectionneur général Q0 en position O ?"
+ ],
+ "PR-CMP-01:step:65": [
+  "Sur le compresseur AERIS CV-37, as-tu vérifié que le compteur de pression du réservoir est à zéro ?",
+  "Est-ce que le manomètre du réservoir séparateur indique 0 bar sur le CV-37 ?"
+ ],
+ "PR-CMP-01:step:66": [
+  "Sur l'AERIS CV-37, est-ce que le connecteur est débranché sans tension avec le voltmètre ?",
+  "Le bornier du compresseur AERIS CV-37 est-il débranché sans tension avec le VAT ?"
+ ],
+ "PR-CMP-01:step:67": [
+  "Si on travaille sur le circuit huile du CV-37, faut-il attendre que la température de l'huile tombe en dessous de 80°C ?",
+  "L'intervention sur le circuit d'huile nécessite-t-elle d'attendre le refroidissement si l'huile est à plus de 80°C ?"
+ ],
+ "PR-CMP-02:procedure:68": [
+  "Sur le compresseur AERIS CV-37, quand faut-il remplacer l'élément du filtre à air (alarme A02 ou 2000h) ?",
+  "La cartouche du filtre à air doit-elle être remplacée si l'alarme A02 est activée ou après 2000 heures ?"
+ ],
+ "PR-CMP-02:step:69": [
+  "As-tu noté le compresseur AERIS CV-37 suivant PR-CMP-01 ?",
+  "Tu as consigné le compresseur AERIS CV-37 selon PR-CMP-01 ?"
+ ],
+ "PR-CMP-02:step:70": [
+  "Tu as libéré les trois attaches du capot du boîtier de filtre de l'AERIS CV-37 ?",
+  "As-tu desserré les trois clips du couvercle du boîtier de filtre de l'AERIS CV-37 ?"
+ ],
+ "PR-CMP-02:step:71": [
+  "As-tu enlevé la cartouche usagée sans que la poussière tombe dans l'admission de l'AERIS CV-37 ?",
+  "Tu as retiré la cartouche usagée sans faire tomber de poussière dans l'admission de l'AERIS CV-37 ?"
+ ],
+ "PR-CMP-02:step:72": [
+  "As-tu fait le ménage à l'intérieur du boîtier avec un lingette propre sans souffler dans l'admission de l'AERIS CV-37 ?",
+  "Tu as nettoyé l'intérieur du boîtier avec un chiffon propre sans souffler vers l'admission de l'AERIS CV-37 ?"
+ ]
+}
