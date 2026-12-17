@@ -50,3 +50,16 @@ class MaintiDocAnswer(BaseModel):
         default=None, description="Question précise à poser au technicien si needs_clarification")
     safety_notes: list[str] = Field(default_factory=list,
                                     description="Rappels de sécurité issus des sources (consignation, habilitation)")
+
+
+class TicketDecision(BaseModel):
+    """Décision du LLM (étape 3) : faut-il proposer un ticket, et avec quel contenu ?"""
+    ticket_needed: bool = Field(description="true si une intervention de maintenance doit être planifiée")
+    reason: str = Field(description="Justification courte, fondée sur la documentation et l'historique")
+    duplicate_of: str | None = Field(default=None,
+                                     description="ticket_id d'un ticket OUVERT qui couvre déjà ce problème, sinon null")
+    title: str | None = Field(default=None, description="Titre du ticket (moins de 80 caractères)")
+    description: str | None = Field(default=None,
+                                    description="Description : symptôme, code, historique pertinent, action proposée, procédure de référence")
+    priority: Literal["basse", "normale", "haute", "urgente"] = Field(
+        default="normale", description="urgente : arrêt de production ou risque sécurité ; haute : défaut récidivant")
