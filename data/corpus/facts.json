@@ -1,0 +1,3169 @@
+[
+  {
+    "fact_id": "MAN-CMP:spec:0",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "37 kW",
+    "label": "Puissance moteur",
+    "value": "37 kW"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:1",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "400 V triphasé, 50 Hz",
+    "label": "Tension d'alimentation",
+    "value": "400 V triphasé, 50 Hz"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:2",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "10 bar",
+    "label": "Pression de service maximale",
+    "value": "10 bar"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:3",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "8,5 bar",
+    "label": "Pression de consigne usine (décharge)",
+    "value": "8,5 bar"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:4",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "6,1 m³/min",
+    "label": "Débit d'air libre à 8 bar",
+    "value": "6,1 m³/min"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:5",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "18 litres",
+    "label": "Capacité d'huile",
+    "value": "18 litres"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:6",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "AERILUB S-46 (synthétique, ISO VG 46)",
+    "label": "Huile préconisée",
+    "value": "AERILUB S-46 (synthétique, ISO VG 46)"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:7",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "75 à 95 °C",
+    "label": "Température d'huile normale",
+    "value": "75 à 95 °C"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:8",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "+5 à +40 °C",
+    "label": "Température ambiante admissible",
+    "value": "+5 à +40 °C"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:9",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "68 dB(A) à 1 m",
+    "label": "Niveau sonore",
+    "value": "68 dB(A) à 1 m"
+  },
+  {
+    "fact_id": "MAN-CMP:spec:10",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "spec",
+    "key": "780 kg",
+    "label": "Masse",
+    "value": "780 kg"
+  },
+  {
+    "fact_id": "MAN-CMP:led:11",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Le compresseur est sous tension et le contrôleur est opérationnel.",
+    "color": "vert",
+    "label": "POWER",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-CMP:led:12",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Le moteur tourne : compresseur en charge ou en marche à vide.",
+    "color": "vert",
+    "label": "RUN",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-CMP:led:13",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Le compresseur est en attente de redémarrage automatique (pression atteinte, arrêt temporisé).",
+    "color": "vert",
+    "label": "RUN",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "MAN-CMP:led:14",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Une maintenance préventive est due (compteur d'heures atteint). Le compresseur continue de fonctionner. Le code A05 s'affiche.",
+    "color": "orange",
+    "label": "WARN",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-CMP:led:15",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Un avertissement de fonctionnement est actif (code A01 à A04 ou A06 affiché) : une grandeur approche son seuil d'arrêt. Le compresseur continue de fonctionner mais une intervention doit être planifiée rapidement.",
+    "color": "orange",
+    "label": "WARN",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "MAN-CMP:led:16",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "Un défaut a provoqué l'arrêt du compresseur (code E01 à E08 affiché). Un réarmement est nécessaire après élimination de la cause.",
+    "color": "rouge",
+    "label": "FAULT",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-CMP:led:17",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "MAN-CMP.pdf",
+    "kind": "led",
+    "key": "L'arrêt d'urgence est enclenché (code E09). Déverrouiller le bouton d'arrêt d'urgence après vérification, puis réarmer.",
+    "color": "rouge",
+    "label": "FAULT",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "DEP-CMP:code:18",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A01 — Température d'huile élevée",
+    "code": "A01",
+    "label": "Température d'huile élevée",
+    "condition": "température d'huile supérieure à 100 °C",
+    "causes": [
+      "Refroidisseur huile/air encrassé",
+      "Température ambiante trop élevée",
+      "Niveau d'huile insuffisant"
+    ],
+    "actions": [
+      "Vérifier la ventilation du local et la température ambiante",
+      "Contrôler le niveau d'huile au voyant du réservoir séparateur",
+      "Nettoyer le refroidisseur à l'air comprimé (de l'intérieur vers l'extérieur) selon la procédure PR-CMP-06"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:19",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A02 — Filtre à air colmaté",
+    "code": "A02",
+    "label": "Filtre à air colmaté",
+    "condition": "dépression d'admission supérieure à 50 mbar",
+    "causes": [
+      "Cartouche du filtre à air encrassée"
+    ],
+    "actions": [
+      "Remplacer la cartouche du filtre à air (réf. AE-FA-3700) selon la procédure PR-CMP-02"
+    ],
+    "level": "opérateur formé"
+  },
+  {
+    "fact_id": "DEP-CMP:code:20",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A03 — Séparateur d'huile colmaté",
+    "code": "A03",
+    "label": "Séparateur d'huile colmaté",
+    "condition": "perte de charge du séparateur supérieure à 1 bar",
+    "causes": [
+      "Élément séparateur saturé",
+      "Huile dégradée"
+    ],
+    "actions": [
+      "Planifier le remplacement de l'élément séparateur (réf. AE-SEP-3700) selon la procédure PR-CMP-04",
+      "Contrôler l'état de l'huile"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:21",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A04 — Filtre à huile colmaté",
+    "code": "A04",
+    "label": "Filtre à huile colmaté",
+    "condition": "pression différentielle du filtre à huile supérieure à 1,5 bar",
+    "causes": [
+      "Cartouche du filtre à huile encrassée"
+    ],
+    "actions": [
+      "Remplacer le filtre à huile (réf. AE-FH-3700) lors de la vidange, procédure PR-CMP-03"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:22",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A05 — Maintenance préventive due",
+    "code": "A05",
+    "label": "Maintenance préventive due",
+    "condition": "compteur de maintenance atteint (2 000 h ou 4 000 h)",
+    "causes": [
+      "Échéance du plan de maintenance préventive"
+    ],
+    "actions": [
+      "Réaliser les opérations de l'échéance indiquée dans le plan de maintenance PM-CMP",
+      "Remettre le compteur de maintenance à zéro (menu Service > Compteurs, code technicien)"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:23",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code A06 — Tension secteur faible",
+    "code": "A06",
+    "label": "Tension secteur faible",
+    "condition": "tension d'alimentation inférieure à 360 V",
+    "causes": [
+      "Chute de tension réseau",
+      "Serrage défectueux sur le bornier d'alimentation"
+    ],
+    "actions": [
+      "Faire mesurer la tension d'alimentation par un électricien habilité",
+      "Contrôler le serrage des connexions (intervention électrique, habilitation B2V/BR requise)"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-CMP:code:24",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E01 — Surpression au refoulement",
+    "code": "E01",
+    "label": "Surpression au refoulement",
+    "condition": "pression de refoulement supérieure à 10,5 bar",
+    "causes": [
+      "Vanne de refoulement fermée",
+      "Électrovanne de décharge bloquée",
+      "Capteur de pression déréglé"
+    ],
+    "actions": [
+      "Vérifier l'ouverture des vannes du réseau d'air",
+      "Contrôler le fonctionnement de l'électrovanne de décharge",
+      "Contrôler l'étalonnage du capteur de pression PT1",
+      "Réarmer avec la touche RESET après élimination de la cause"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:25",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E02 — Température d'huile excessive",
+    "code": "E02",
+    "label": "Température d'huile excessive",
+    "condition": "température d'huile supérieure à 110 °C (arrêt)",
+    "causes": [
+      "Refroidisseur obstrué",
+      "Thermostat d'huile bloqué fermé",
+      "Niveau d'huile très bas",
+      "Ventilateur à l'arrêt"
+    ],
+    "actions": [
+      "Laisser refroidir le compresseur au moins 30 minutes avant toute intervention",
+      "Contrôler le niveau d'huile et compléter avec de l'AERILUB S-46",
+      "Nettoyer le refroidisseur (PR-CMP-06)",
+      "Contrôler la vanne thermostatique (ouverture à 71 °C)",
+      "Réarmer avec la touche RESET"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:26",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E03 — Surcharge moteur",
+    "code": "E03",
+    "label": "Surcharge moteur",
+    "condition": "déclenchement du relais thermique du moteur principal",
+    "causes": [
+      "Pression de service trop élevée",
+      "Bloc vis grippé",
+      "Déséquilibre ou perte d'une phase"
+    ],
+    "actions": [
+      "Consigner le compresseur (procédure PR-CMP-01)",
+      "Faire contrôler les intensités et l'isolement du moteur par un électricien habilité",
+      "Vérifier la libre rotation du bloc vis à la main",
+      "Réarmer le relais thermique puis le contrôleur"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-CMP:code:27",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E04 — Ordre des phases incorrect",
+    "code": "E04",
+    "label": "Ordre des phases incorrect",
+    "condition": "inversion de phases détectée à la mise sous tension",
+    "causes": [
+      "Inversion de deux phases sur l'alimentation"
+    ],
+    "actions": [
+      "Ne pas démarrer : rotation inverse destructrice pour le bloc vis",
+      "Faire inverser deux phases en amont par un électricien habilité"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-CMP:code:28",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E05 — Défaut capteur de pression",
+    "code": "E05",
+    "label": "Défaut capteur de pression",
+    "condition": "signal du capteur PT1 hors plage 4-20 mA",
+    "causes": [
+      "Capteur PT1 défaillant",
+      "Câble ou connecteur endommagé"
+    ],
+    "actions": [
+      "Contrôler le connecteur du capteur PT1",
+      "Mesurer le signal 4-20 mA",
+      "Remplacer le capteur (réf. AE-PT1-16B) si nécessaire"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:29",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E06 — Défaut sonde de température",
+    "code": "E06",
+    "label": "Défaut sonde de température",
+    "condition": "sonde TT1 en court-circuit ou coupée",
+    "causes": [
+      "Sonde PT100 TT1 défaillante",
+      "Câblage endommagé"
+    ],
+    "actions": [
+      "Contrôler la résistance de la sonde (environ 138 Ω à 100 °C)",
+      "Remplacer la sonde (réf. AE-TT1-PT100) si nécessaire"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:30",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E07 — Défaut ventilateur de refroidissement",
+    "code": "E07",
+    "label": "Défaut ventilateur de refroidissement",
+    "condition": "protection thermique du moteur de ventilateur déclenchée",
+    "causes": [
+      "Ventilateur bloqué",
+      "Moteur de ventilateur défaillant",
+      "Disjoncteur Q2 déclenché"
+    ],
+    "actions": [
+      "Consigner le compresseur",
+      "Vérifier la libre rotation de l'hélice du ventilateur",
+      "Contrôler le disjoncteur moteur Q2 (intervention électricien habilité)"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-CMP:code:31",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E08 — Niveau d'huile bas",
+    "code": "E08",
+    "label": "Niveau d'huile bas",
+    "condition": "flotteur de niveau minimum activé",
+    "causes": [
+      "Fuite d'huile",
+      "Consommation d'huile excessive (séparateur défectueux)"
+    ],
+    "actions": [
+      "Rechercher les fuites sur le circuit d'huile",
+      "Compléter le niveau avec de l'AERILUB S-46 compresseur arrêté et décomprimé",
+      "Si la consommation est anormale, contrôler l'élément séparateur"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-CMP:code:32",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "DEP-CMP.pdf",
+    "kind": "code",
+    "key": "Code E09 — Arrêt d'urgence enclenché",
+    "code": "E09",
+    "label": "Arrêt d'urgence enclenché",
+    "condition": "bouton coup de poing d'arrêt d'urgence enfoncé",
+    "causes": [
+      "Action volontaire sur l'arrêt d'urgence",
+      "Contact d'arrêt d'urgence défaillant"
+    ],
+    "actions": [
+      "Identifier la raison de l'arrêt d'urgence et sécuriser la zone",
+      "Déverrouiller le bouton par rotation dans le sens horaire",
+      "Appuyer sur RESET puis redémarrer"
+    ],
+    "level": "opérateur formé"
+  },
+  {
+    "fact_id": "PM-CMP:plan:33",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler le niveau d'huile au voyant",
+    "interval": "Quotidien",
+    "operation": "Contrôler le niveau d'huile au voyant"
+  },
+  {
+    "fact_id": "PM-CMP:plan:34",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Purger les condensats si la purge n'est pas automatique",
+    "interval": "Quotidien",
+    "operation": "Purger les condensats si la purge n'est pas automatique"
+  },
+  {
+    "fact_id": "PM-CMP:plan:35",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Vérifier l'absence d'alarme sur l'afficheur",
+    "interval": "Quotidien",
+    "operation": "Vérifier l'absence d'alarme sur l'afficheur"
+  },
+  {
+    "fact_id": "PM-CMP:plan:36",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Nettoyer le préfiltre du capot",
+    "interval": "Toutes les 500 h",
+    "operation": "Nettoyer le préfiltre du capot"
+  },
+  {
+    "fact_id": "PM-CMP:plan:37",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler visuellement le refroidisseur",
+    "interval": "Toutes les 500 h",
+    "operation": "Contrôler visuellement le refroidisseur"
+  },
+  {
+    "fact_id": "PM-CMP:plan:38",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer la cartouche du filtre à air (AE-FA-3700)",
+    "interval": "Toutes les 2 000 h",
+    "operation": "Remplacer la cartouche du filtre à air (AE-FA-3700)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:39",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer le filtre à huile (AE-FH-3700)",
+    "interval": "Toutes les 2 000 h",
+    "operation": "Remplacer le filtre à huile (AE-FH-3700)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:40",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Nettoyer le refroidisseur huile/air",
+    "interval": "Toutes les 2 000 h",
+    "operation": "Nettoyer le refroidisseur huile/air"
+  },
+  {
+    "fact_id": "PM-CMP:plan:41",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Vidanger l'huile (18 L d'AERILUB S-46)",
+    "interval": "Toutes les 4 000 h",
+    "operation": "Vidanger l'huile (18 L d'AERILUB S-46)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:42",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer l'élément séparateur (AE-SEP-3700)",
+    "interval": "Toutes les 4 000 h",
+    "operation": "Remplacer l'élément séparateur (AE-SEP-3700)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:43",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler la soupape de sécurité",
+    "interval": "Toutes les 4 000 h",
+    "operation": "Contrôler la soupape de sécurité"
+  },
+  {
+    "fact_id": "PM-CMP:plan:44",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler le serrage des connexions électriques",
+    "interval": "Toutes les 4 000 h",
+    "operation": "Contrôler le serrage des connexions électriques"
+  },
+  {
+    "fact_id": "PM-CMP:plan:45",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer le kit de vanne d'admission (AE-KVA-37)",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Remplacer le kit de vanne d'admission (AE-KVA-37)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:46",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler les roulements du moteur principal",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Contrôler les roulements du moteur principal"
+  },
+  {
+    "fact_id": "PM-CMP:plan:47",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer les flexibles d'huile",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Remplacer les flexibles d'huile"
+  },
+  {
+    "fact_id": "PM-CMP:plan:48",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Faire contrôler le réservoir sous pression (requalification selon réglementation)",
+    "interval": "Annuel",
+    "operation": "Faire contrôler le réservoir sous pression (requalification selon réglementation)"
+  },
+  {
+    "fact_id": "PM-CMP:plan:49",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PM-CMP.pdf",
+    "kind": "plan",
+    "key": "Vérifier le fonctionnement de l'arrêt d'urgence",
+    "interval": "Annuel",
+    "operation": "Vérifier le fonctionnement de l'arrêt d'urgence"
+  },
+  {
+    "fact_id": "NOM-CMP:part:50",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-FA-3700",
+    "reference": "AE-FA-3700",
+    "designation": "Cartouche filtre à air",
+    "period": "2 000 h"
+  },
+  {
+    "fact_id": "NOM-CMP:part:51",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-FH-3700",
+    "reference": "AE-FH-3700",
+    "designation": "Filtre à huile vissé",
+    "period": "2 000 h"
+  },
+  {
+    "fact_id": "NOM-CMP:part:52",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-SEP-3700",
+    "reference": "AE-SEP-3700",
+    "designation": "Élément séparateur d'huile",
+    "period": "4 000 h"
+  },
+  {
+    "fact_id": "NOM-CMP:part:53",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-LUB-S46-20",
+    "reference": "AE-LUB-S46-20",
+    "designation": "Huile AERILUB S-46, bidon 20 L",
+    "period": "4 000 h"
+  },
+  {
+    "fact_id": "NOM-CMP:part:54",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-KVA-37",
+    "reference": "AE-KVA-37",
+    "designation": "Kit de réparation de vanne d'admission",
+    "period": "8 000 h"
+  },
+  {
+    "fact_id": "NOM-CMP:part:55",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-PT1-16B",
+    "reference": "AE-PT1-16B",
+    "designation": "Capteur de pression 0-16 bar, 4-20 mA",
+    "period": "sur défaut"
+  },
+  {
+    "fact_id": "NOM-CMP:part:56",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-TT1-PT100",
+    "reference": "AE-TT1-PT100",
+    "designation": "Sonde de température PT100",
+    "period": "sur défaut"
+  },
+  {
+    "fact_id": "NOM-CMP:part:57",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-VT-37",
+    "reference": "AE-VT-37",
+    "designation": "Moteur de ventilateur 0,75 kW",
+    "period": "sur défaut"
+  },
+  {
+    "fact_id": "NOM-CMP:part:58",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "NOM-CMP.pdf",
+    "kind": "part",
+    "key": "AE-JT-37",
+    "reference": "AE-JT-37",
+    "designation": "Jeu de joints du bloc vis",
+    "period": "révision"
+  },
+  {
+    "fact_id": "ELEC-CMP:elec:59",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "ELEC-CMP.pdf",
+    "kind": "elec",
+    "key": "Q0",
+    "detail": "sectionneur général"
+  },
+  {
+    "fact_id": "PR-CMP-01:procedure:60",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "procedure",
+    "key": "Consignation du compresseur",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "objet": "Mettre le compresseur en sécurité avant toute intervention",
+    "level": "technicien de maintenance",
+    "duration": "15 min",
+    "tools": [
+      "Cadenas de consignation personnel",
+      "VAT (vérificateur d'absence de tension)"
+    ],
+    "parts": [],
+    "steps": [
+      "Arrêter le compresseur par la touche STOP et attendre l'arrêt complet du moteur (environ 30 s de marche à vide)",
+      "Ouvrir et cadenasser le sectionneur général Q0 en position O",
+      "Apposer l'étiquette de consignation nominative",
+      "Fermer la vanne d'isolement côté réseau d'air",
+      "Décomprimer le circuit : vérifier que le manomètre du réservoir séparateur indique 0 bar",
+      "Vérifier l'absence de tension au bornier avec le VAT (personnel habilité uniquement)",
+      "Attendre le refroidissement si l'intervention concerne le circuit d'huile (huile à plus de 80 °C)"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-01:step:61",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Arrêter le compresseur par la touche STOP et attendre l'arrêt complet du moteur (environ 30 s de marche à vide)",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Arrêter le compresseur par la touche STOP et attendre l'arrêt complet du moteur (environ 30 s de marche à vide)"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:62",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Ouvrir et cadenasser le sectionneur général Q0 en position O",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Ouvrir et cadenasser le sectionneur général Q0 en position O"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:63",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Apposer l'étiquette de consignation nominative",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Apposer l'étiquette de consignation nominative"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:64",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Fermer la vanne d'isolement côté réseau d'air",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Fermer la vanne d'isolement côté réseau d'air"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:65",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Décomprimer le circuit : vérifier que le manomètre du réservoir séparateur indique 0 bar",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Décomprimer le circuit : vérifier que le manomètre du réservoir séparateur indique 0 bar"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:66",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Vérifier l'absence de tension au bornier avec le VAT (personnel habilité uniquement)",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Vérifier l'absence de tension au bornier avec le VAT (personnel habilité uniquement)"
+  },
+  {
+    "fact_id": "PR-CMP-01:step:67",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-01.pdf",
+    "kind": "step",
+    "key": "Attendre le refroidissement si l'intervention concerne le circuit d'huile (huile à plus de 80 °C)",
+    "procedure_id": "PR-CMP-01",
+    "title": "Consignation du compresseur",
+    "step": "Attendre le refroidissement si l'intervention concerne le circuit d'huile (huile à plus de 80 °C)"
+  },
+  {
+    "fact_id": "PR-CMP-02:procedure:68",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "procedure",
+    "key": "Remplacement du filtre à air",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "objet": "Remplacer la cartouche du filtre à air (alarme A02 ou échéance 2 000 h)",
+    "level": "opérateur formé",
+    "duration": "20 min",
+    "tools": [
+      "Clé plate de 13",
+      "Chiffon propre"
+    ],
+    "parts": [
+      "AE-FA-3700"
+    ],
+    "steps": [
+      "Consigner le compresseur selon PR-CMP-01",
+      "Desserrer les trois clips du couvercle du boîtier de filtre",
+      "Retirer la cartouche usagée sans faire tomber de poussière dans l'admission",
+      "Nettoyer l'intérieur du boîtier avec un chiffon propre (ne jamais souffler vers l'admission)",
+      "Installer la cartouche neuve AE-FA-3700, joint côté admission",
+      "Refermer le couvercle et vérifier l'étanchéité",
+      "Déconsigner et réarmer l'alarme A02 avec la touche RESET"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-02:step:69",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Consigner le compresseur selon PR-CMP-01",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Consigner le compresseur selon PR-CMP-01"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:70",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Desserrer les trois clips du couvercle du boîtier de filtre",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Desserrer les trois clips du couvercle du boîtier de filtre"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:71",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Retirer la cartouche usagée sans faire tomber de poussière dans l'admission",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Retirer la cartouche usagée sans faire tomber de poussière dans l'admission"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:72",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Nettoyer l'intérieur du boîtier avec un chiffon propre (ne jamais souffler vers l'admission)",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Nettoyer l'intérieur du boîtier avec un chiffon propre (ne jamais souffler vers l'admission)"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:73",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Installer la cartouche neuve AE-FA-3700, joint côté admission",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Installer la cartouche neuve AE-FA-3700, joint côté admission"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:74",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Refermer le couvercle et vérifier l'étanchéité",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Refermer le couvercle et vérifier l'étanchéité"
+  },
+  {
+    "fact_id": "PR-CMP-02:step:75",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-02.pdf",
+    "kind": "step",
+    "key": "Déconsigner et réarmer l'alarme A02 avec la touche RESET",
+    "procedure_id": "PR-CMP-02",
+    "title": "Remplacement du filtre à air",
+    "step": "Déconsigner et réarmer l'alarme A02 avec la touche RESET"
+  },
+  {
+    "fact_id": "PR-CMP-03:procedure:76",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "procedure",
+    "key": "Vidange d'huile et remplacement du filtre à huile",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "objet": "Vidanger l'huile et remplacer le filtre à huile",
+    "level": "technicien de maintenance",
+    "duration": "1 h 15",
+    "tools": [
+      "Bac de récupération 25 L",
+      "Clé à filtre",
+      "Clé de 27"
+    ],
+    "parts": [
+      "AE-FH-3700",
+      "AE-LUB-S46-20"
+    ],
+    "steps": [
+      "Faire fonctionner le compresseur 5 minutes pour fluidifier l'huile, puis consigner selon PR-CMP-01",
+      "Vérifier que la pression est à 0 bar et que l'huile est à moins de 60 °C",
+      "Ouvrir le bouchon de remplissage puis la vanne de vidange du réservoir séparateur",
+      "Récupérer l'huile usagée (18 L) dans le bac et la stocker pour recyclage",
+      "Dévisser le filtre à huile usagé avec la clé à filtre",
+      "Huiler le joint du filtre neuf AE-FH-3700 et le visser à la main, puis 3/4 de tour",
+      "Refermer la vanne de vidange et remplir avec 18 L d'AERILUB S-46 jusqu'au milieu du voyant",
+      "Déconsigner, faire tourner 10 minutes et contrôler le niveau et l'absence de fuite"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-03:step:77",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Faire fonctionner le compresseur 5 minutes pour fluidifier l'huile, puis consigner selon PR-CMP-01",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Faire fonctionner le compresseur 5 minutes pour fluidifier l'huile, puis consigner selon PR-CMP-01"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:78",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Vérifier que la pression est à 0 bar et que l'huile est à moins de 60 °C",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Vérifier que la pression est à 0 bar et que l'huile est à moins de 60 °C"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:79",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Ouvrir le bouchon de remplissage puis la vanne de vidange du réservoir séparateur",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Ouvrir le bouchon de remplissage puis la vanne de vidange du réservoir séparateur"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:80",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Récupérer l'huile usagée (18 L) dans le bac et la stocker pour recyclage",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Récupérer l'huile usagée (18 L) dans le bac et la stocker pour recyclage"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:81",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Dévisser le filtre à huile usagé avec la clé à filtre",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Dévisser le filtre à huile usagé avec la clé à filtre"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:82",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Huiler le joint du filtre neuf AE-FH-3700 et le visser à la main, puis 3/4 de tour",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Huiler le joint du filtre neuf AE-FH-3700 et le visser à la main, puis 3/4 de tour"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:83",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Refermer la vanne de vidange et remplir avec 18 L d'AERILUB S-46 jusqu'au milieu du voyant",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Refermer la vanne de vidange et remplir avec 18 L d'AERILUB S-46 jusqu'au milieu du voyant"
+  },
+  {
+    "fact_id": "PR-CMP-03:step:84",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-03.pdf",
+    "kind": "step",
+    "key": "Déconsigner, faire tourner 10 minutes et contrôler le niveau et l'absence de fuite",
+    "procedure_id": "PR-CMP-03",
+    "title": "Vidange d'huile et remplacement du filtre à huile",
+    "step": "Déconsigner, faire tourner 10 minutes et contrôler le niveau et l'absence de fuite"
+  },
+  {
+    "fact_id": "PR-CMP-04:procedure:85",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "procedure",
+    "key": "Remplacement de l'élément séparateur",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "objet": "Remplacer l'élément séparateur d'huile (alarme A03 ou 4 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "1 h 30",
+    "tools": [
+      "Clé dynamométrique",
+      "Douilles de 17 et 19"
+    ],
+    "parts": [
+      "AE-SEP-3700"
+    ],
+    "steps": [
+      "Consigner selon PR-CMP-01 et vérifier la pression nulle",
+      "Déposer la tuyauterie de retour d'huile du séparateur",
+      "Dévisser les 8 vis du couvercle du réservoir séparateur",
+      "Retirer l'élément séparateur usagé et les joints",
+      "Installer l'élément neuf AE-SEP-3700 avec les joints fournis",
+      "Serrer les vis du couvercle en croix au couple de 45 N·m",
+      "Remonter la tuyauterie de retour d'huile",
+      "Déconsigner et contrôler l'étanchéité en charge"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-04:step:86",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Consigner selon PR-CMP-01 et vérifier la pression nulle",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Consigner selon PR-CMP-01 et vérifier la pression nulle"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:87",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Déposer la tuyauterie de retour d'huile du séparateur",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Déposer la tuyauterie de retour d'huile du séparateur"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:88",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Dévisser les 8 vis du couvercle du réservoir séparateur",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Dévisser les 8 vis du couvercle du réservoir séparateur"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:89",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Retirer l'élément séparateur usagé et les joints",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Retirer l'élément séparateur usagé et les joints"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:90",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Installer l'élément neuf AE-SEP-3700 avec les joints fournis",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Installer l'élément neuf AE-SEP-3700 avec les joints fournis"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:91",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Serrer les vis du couvercle en croix au couple de 45 N·m",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Serrer les vis du couvercle en croix au couple de 45 N·m"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:92",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Remonter la tuyauterie de retour d'huile",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Remonter la tuyauterie de retour d'huile"
+  },
+  {
+    "fact_id": "PR-CMP-04:step:93",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-04.pdf",
+    "kind": "step",
+    "key": "Déconsigner et contrôler l'étanchéité en charge",
+    "procedure_id": "PR-CMP-04",
+    "title": "Remplacement de l'élément séparateur",
+    "step": "Déconsigner et contrôler l'étanchéité en charge"
+  },
+  {
+    "fact_id": "PR-CMP-05:procedure:94",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "procedure",
+    "key": "Réarmement après défaut",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "objet": "Remettre en service après un arrêt sur défaut (voyant FAULT rouge)",
+    "level": "technicien de maintenance",
+    "duration": "10 min",
+    "tools": [],
+    "parts": [],
+    "steps": [
+      "Lire et noter le code défaut affiché (E01 à E09)",
+      "Consulter le guide de dépannage DEP-CMP pour identifier la cause",
+      "Éliminer la cause avant tout réarmement",
+      "Appuyer sur RESET pendant 3 secondes : le voyant FAULT s'éteint",
+      "Redémarrer avec la touche START et surveiller les paramètres pendant 15 minutes",
+      "Si le même défaut réapparaît deux fois, ne plus réarmer et ouvrir un ticket de maintenance"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-05:step:95",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Lire et noter le code défaut affiché (E01 à E09)",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Lire et noter le code défaut affiché (E01 à E09)"
+  },
+  {
+    "fact_id": "PR-CMP-05:step:96",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Consulter le guide de dépannage DEP-CMP pour identifier la cause",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Consulter le guide de dépannage DEP-CMP pour identifier la cause"
+  },
+  {
+    "fact_id": "PR-CMP-05:step:97",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Éliminer la cause avant tout réarmement",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Éliminer la cause avant tout réarmement"
+  },
+  {
+    "fact_id": "PR-CMP-05:step:98",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Appuyer sur RESET pendant 3 secondes : le voyant FAULT s'éteint",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Appuyer sur RESET pendant 3 secondes : le voyant FAULT s'éteint"
+  },
+  {
+    "fact_id": "PR-CMP-05:step:99",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Redémarrer avec la touche START et surveiller les paramètres pendant 15 minutes",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Redémarrer avec la touche START et surveiller les paramètres pendant 15 minutes"
+  },
+  {
+    "fact_id": "PR-CMP-05:step:100",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-05.pdf",
+    "kind": "step",
+    "key": "Si le même défaut réapparaît deux fois, ne plus réarmer et ouvrir un ticket de maintenance",
+    "procedure_id": "PR-CMP-05",
+    "title": "Réarmement après défaut",
+    "step": "Si le même défaut réapparaît deux fois, ne plus réarmer et ouvrir un ticket de maintenance"
+  },
+  {
+    "fact_id": "PR-CMP-06:procedure:101",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "procedure",
+    "key": "Nettoyage du refroidisseur huile/air",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "objet": "Nettoyer le refroidisseur (alarme A01, défaut E02 ou 2 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "45 min",
+    "tools": [
+      "Soufflette à air comprimé",
+      "Lunettes et masque FFP2"
+    ],
+    "parts": [],
+    "steps": [
+      "Consigner le compresseur et attendre son refroidissement",
+      "Déposer le panneau d'accès arrière",
+      "Souffler le faisceau de l'intérieur vers l'extérieur à 4 bar maximum",
+      "Pour un encrassement gras, utiliser un dégraissant non agressif puis rincer à basse pression",
+      "Contrôler que les ailettes ne sont pas écrasées",
+      "Remonter le panneau et déconsigner"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-06:step:102",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Consigner le compresseur et attendre son refroidissement",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Consigner le compresseur et attendre son refroidissement"
+  },
+  {
+    "fact_id": "PR-CMP-06:step:103",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Déposer le panneau d'accès arrière",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Déposer le panneau d'accès arrière"
+  },
+  {
+    "fact_id": "PR-CMP-06:step:104",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Souffler le faisceau de l'intérieur vers l'extérieur à 4 bar maximum",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Souffler le faisceau de l'intérieur vers l'extérieur à 4 bar maximum"
+  },
+  {
+    "fact_id": "PR-CMP-06:step:105",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Pour un encrassement gras, utiliser un dégraissant non agressif puis rincer à basse pression",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Pour un encrassement gras, utiliser un dégraissant non agressif puis rincer à basse pression"
+  },
+  {
+    "fact_id": "PR-CMP-06:step:106",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Contrôler que les ailettes ne sont pas écrasées",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Contrôler que les ailettes ne sont pas écrasées"
+  },
+  {
+    "fact_id": "PR-CMP-06:step:107",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-06.pdf",
+    "kind": "step",
+    "key": "Remonter le panneau et déconsigner",
+    "procedure_id": "PR-CMP-06",
+    "title": "Nettoyage du refroidisseur huile/air",
+    "step": "Remonter le panneau et déconsigner"
+  },
+  {
+    "fact_id": "PR-CMP-07:procedure:108",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-07.pdf",
+    "kind": "procedure",
+    "key": "Contrôle de la soupape de sécurité",
+    "procedure_id": "PR-CMP-07",
+    "title": "Contrôle de la soupape de sécurité",
+    "objet": "Vérifier le fonctionnement de la soupape de sécurité (4 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "20 min",
+    "tools": [
+      "Protections auditives"
+    ],
+    "parts": [],
+    "steps": [
+      "Compresseur en charge, tirer l'anneau de la soupape pendant 2 secondes",
+      "Vérifier l'échappement franc puis la refermeture étanche",
+      "Ne jamais régler ni démonter la soupape (tarage 11 bar plombé)",
+      "En cas de fuite permanente, consigner et remplacer la soupape"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-07:step:109",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-07.pdf",
+    "kind": "step",
+    "key": "Compresseur en charge, tirer l'anneau de la soupape pendant 2 secondes",
+    "procedure_id": "PR-CMP-07",
+    "title": "Contrôle de la soupape de sécurité",
+    "step": "Compresseur en charge, tirer l'anneau de la soupape pendant 2 secondes"
+  },
+  {
+    "fact_id": "PR-CMP-07:step:110",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-07.pdf",
+    "kind": "step",
+    "key": "Vérifier l'échappement franc puis la refermeture étanche",
+    "procedure_id": "PR-CMP-07",
+    "title": "Contrôle de la soupape de sécurité",
+    "step": "Vérifier l'échappement franc puis la refermeture étanche"
+  },
+  {
+    "fact_id": "PR-CMP-07:step:111",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-07.pdf",
+    "kind": "step",
+    "key": "Ne jamais régler ni démonter la soupape (tarage 11 bar plombé)",
+    "procedure_id": "PR-CMP-07",
+    "title": "Contrôle de la soupape de sécurité",
+    "step": "Ne jamais régler ni démonter la soupape (tarage 11 bar plombé)"
+  },
+  {
+    "fact_id": "PR-CMP-07:step:112",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-07.pdf",
+    "kind": "step",
+    "key": "En cas de fuite permanente, consigner et remplacer la soupape",
+    "procedure_id": "PR-CMP-07",
+    "title": "Contrôle de la soupape de sécurité",
+    "step": "En cas de fuite permanente, consigner et remplacer la soupape"
+  },
+  {
+    "fact_id": "PR-CMP-08:procedure:113",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "procedure",
+    "key": "Contrôle des connexions électriques",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "objet": "Contrôler le serrage des connexions de puissance (4 000 h)",
+    "level": "électricien habilité",
+    "duration": "40 min",
+    "tools": [
+      "Clé dynamométrique isolée",
+      "Caméra thermique"
+    ],
+    "parts": [],
+    "steps": [
+      "Réaliser une thermographie de l'armoire en charge avant consignation",
+      "Consigner électriquement selon PR-CMP-01 (habilitation BR ou B2V)",
+      "Contrôler le serrage des bornes du contacteur étoile-triangle au couple de 2,5 N·m",
+      "Contrôler l'état des câbles et des cosses",
+      "Déconsigner et consigner les résultats dans le carnet de maintenance"
+    ]
+  },
+  {
+    "fact_id": "PR-CMP-08:step:114",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "step",
+    "key": "Réaliser une thermographie de l'armoire en charge avant consignation",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "step": "Réaliser une thermographie de l'armoire en charge avant consignation"
+  },
+  {
+    "fact_id": "PR-CMP-08:step:115",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "step",
+    "key": "Consigner électriquement selon PR-CMP-01 (habilitation BR ou B2V)",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "step": "Consigner électriquement selon PR-CMP-01 (habilitation BR ou B2V)"
+  },
+  {
+    "fact_id": "PR-CMP-08:step:116",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "step",
+    "key": "Contrôler le serrage des bornes du contacteur étoile-triangle au couple de 2,5 N·m",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "step": "Contrôler le serrage des bornes du contacteur étoile-triangle au couple de 2,5 N·m"
+  },
+  {
+    "fact_id": "PR-CMP-08:step:117",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "step",
+    "key": "Contrôler l'état des câbles et des cosses",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "step": "Contrôler l'état des câbles et des cosses"
+  },
+  {
+    "fact_id": "PR-CMP-08:step:118",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "PR-CMP-08.pdf",
+    "kind": "step",
+    "key": "Déconsigner et consigner les résultats dans le carnet de maintenance",
+    "procedure_id": "PR-CMP-08",
+    "title": "Contrôle des connexions électriques",
+    "step": "Déconsigner et consigner les résultats dans le carnet de maintenance"
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:119",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "Ce bulletin concerne les compresseurs AERIS CV-37 équipés du firmware 2.1 ou supérieur.",
+    "text": "Ce bulletin concerne les compresseurs AERIS CV-37 équipés du firmware 2.1 ou supérieur."
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:120",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "À partir du firmware 2.1, le seuil de l'avertissement A01 (température d'huile élevée) passe de 100 °C à 98 °C.",
+    "text": "À partir du firmware 2.1, le seuil de l'avertissement A01 (température d'huile élevée) passe de 100 °C à 98 °C."
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:121",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "Le seuil d'arrêt E02 reste fixé à 110 °C.",
+    "text": "Le seuil d'arrêt E02 reste fixé à 110 °C."
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:122",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "Le firmware 2.1 ajoute un historique des 50 derniers défauts consultable dans le menu Service > Historique.",
+    "text": "Le firmware 2.1 ajoute un historique des 50 derniers défauts consultable dans le menu Service > Historique."
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:123",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "Pour connaître la version installée : menu Info > Version, ou étiquette sur la face arrière du contrôleur.",
+    "text": "Pour connaître la version installée : menu Info > Version, ou étiquette sur la face arrière du contrôleur."
+  },
+  {
+    "fact_id": "BS-CMP-2025-03:bulletin:124",
+    "family": "compresseur",
+    "model": "AERIS CV-37",
+    "doc_file": "BS-CMP-2025-03.pdf",
+    "kind": "bulletin",
+    "key": "Le compresseur CMP-102 est livré en firmware 2.1 ; le compresseur CMP-101 est en firmware 2.0 et doit être mis à jour lors de la prochaine visite 4 000 h.",
+    "text": "Le compresseur CMP-102 est livré en firmware 2.1 ; le compresseur CMP-101 est en firmware 2.0 et doit être mis à jour lors de la prochaine visite 4 000 h."
+  },
+  {
+    "fact_id": "MAN-PMP:spec:125",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "Pompe centrifuge monocellulaire horizontale, aspiration axiale",
+    "label": "Type",
+    "value": "Pompe centrifuge monocellulaire horizontale, aspiration axiale"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:126",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "80 m³/h",
+    "label": "Débit nominal",
+    "value": "80 m³/h"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:127",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "32 m",
+    "label": "Hauteur manométrique nominale",
+    "value": "32 m"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:128",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "11 kW, 400 V triphasé",
+    "label": "Puissance moteur",
+    "value": "11 kW, 400 V triphasé"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:129",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "2 900 tr/min (variateur de fréquence HYDRA Control)",
+    "label": "Vitesse nominale",
+    "value": "2 900 tr/min (variateur de fréquence HYDRA Control)"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:130",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "3,2 m",
+    "label": "NPSH requis au débit nominal",
+    "value": "3,2 m"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:131",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "200 mm",
+    "label": "Diamètre de roue",
+    "value": "200 mm"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:132",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "Garniture mécanique simple carbure de silicium/carbone",
+    "label": "Étanchéité d'arbre",
+    "value": "Garniture mécanique simple carbure de silicium/carbone"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:133",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "6308-2Z côté accouplement, 6307-2Z côté pompe",
+    "label": "Roulements",
+    "value": "6308-2Z côté accouplement, 6307-2Z côté pompe"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:134",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "Graisse lithium NLGI 2, regraissage toutes les 3 000 h",
+    "label": "Lubrification des roulements",
+    "value": "Graisse lithium NLGI 2, regraissage toutes les 3 000 h"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:135",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "90 °C",
+    "label": "Température maximale du liquide",
+    "value": "90 °C"
+  },
+  {
+    "fact_id": "MAN-PMP:spec:136",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "spec",
+    "key": "16 bar",
+    "label": "Pression maximale de service",
+    "value": "16 bar"
+  },
+  {
+    "fact_id": "MAN-PMP:led:137",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "Le coffret HYDRA Control est sous tension.",
+    "color": "vert",
+    "label": "POWER",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-PMP:led:138",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "La pompe tourne à la vitesse de consigne.",
+    "color": "vert",
+    "label": "RUN",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-PMP:led:139",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "Le variateur est en rampe d'accélération ou de décélération.",
+    "color": "vert",
+    "label": "RUN",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "MAN-PMP:led:140",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "Un avertissement est actif (code W01 à W04). La pompe continue de fonctionner ; une intervention doit être planifiée.",
+    "color": "orange",
+    "label": "ALARM",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-PMP:led:141",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "Redémarrage automatique en cours après une marche à sec (code P01) : le coffret effectue jusqu'à 3 tentatives espacées de 5 minutes.",
+    "color": "orange",
+    "label": "ALARM",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "MAN-PMP:led:142",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "La pompe est arrêtée sur défaut (code P01 à P08). Un acquittement est nécessaire après élimination de la cause.",
+    "color": "rouge",
+    "label": "TRIP",
+    "state": "allumé fixe"
+  },
+  {
+    "fact_id": "MAN-PMP:led:143",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "MAN-PMP.pdf",
+    "kind": "led",
+    "key": "Défaut critique du variateur (code P07) : ne pas réarmer, faire intervenir un électricien habilité.",
+    "color": "rouge",
+    "label": "TRIP",
+    "state": "clignotant"
+  },
+  {
+    "fact_id": "DEP-PMP:code:144",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code W01 — Échéance de regraissage des roulements",
+    "code": "W01",
+    "label": "Échéance de regraissage des roulements",
+    "condition": "compteur de 3 000 h atteint",
+    "causes": [
+      "Échéance du plan de maintenance"
+    ],
+    "actions": [
+      "Regraisser les roulements selon la procédure PR-PMP-03",
+      "Acquitter le compteur dans le menu Maintenance du coffret"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:145",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code W02 — Vibrations en hausse",
+    "code": "W02",
+    "label": "Vibrations en hausse",
+    "condition": "vitesse vibratoire supérieure à 4,5 mm/s (seuil d'alerte)",
+    "causes": [
+      "Désalignement de l'accouplement",
+      "Usure des roulements",
+      "Balourd de la roue (dépôts)",
+      "Cavitation"
+    ],
+    "actions": [
+      "Mesurer les vibrations aux paliers avec le vibromètre portable",
+      "Contrôler l'alignement de l'accouplement (PR-PMP-05)",
+      "Planifier le contrôle des roulements si la tendance augmente"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:146",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code W03 — Température de palier élevée",
+    "code": "W03",
+    "label": "Température de palier élevée",
+    "condition": "température de palier supérieure à 80 °C",
+    "causes": [
+      "Excès ou manque de graisse",
+      "Roulement endommagé",
+      "Désalignement"
+    ],
+    "actions": [
+      "Contrôler la quantité de graisse (ne pas sur-graisser : 15 g par roulement)",
+      "Mesurer la température des paliers au thermomètre infrarouge",
+      "Contrôler l'alignement de l'accouplement"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:147",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code W04 — Débit bas",
+    "code": "W04",
+    "label": "Débit bas",
+    "condition": "débit inférieur à 30 % du débit nominal pendant plus de 10 minutes",
+    "causes": [
+      "Vanne de refoulement trop fermée",
+      "Crépine d'aspiration colmatée",
+      "Roue usée"
+    ],
+    "actions": [
+      "Vérifier l'ouverture des vannes",
+      "Nettoyer la crépine d'aspiration (PR-PMP-07)",
+      "Comparer le point de fonctionnement à la courbe de la pompe"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:148",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P01 — Marche à sec",
+    "code": "P01",
+    "label": "Marche à sec",
+    "condition": "absence de liquide détectée (puissance absorbée inférieure à 25 % de la nominale)",
+    "causes": [
+      "Niveau bas dans la bâche d'aspiration",
+      "Vanne d'aspiration fermée",
+      "Désamorçage"
+    ],
+    "actions": [
+      "Vérifier le niveau de la bâche et l'ouverture de la vanne d'aspiration",
+      "Réamorcer la pompe (PR-PMP-02) avant tout redémarrage",
+      "Ne jamais faire fonctionner la pompe à sec : destruction de la garniture mécanique"
+    ],
+    "level": "opérateur formé"
+  },
+  {
+    "fact_id": "DEP-PMP:code:149",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P02 — Surintensité moteur",
+    "code": "P02",
+    "label": "Surintensité moteur",
+    "condition": "intensité supérieure à 1,15 fois l'intensité nominale (23 A)",
+    "causes": [
+      "Corps étranger dans la roue",
+      "Roulements grippés",
+      "Débit excessif (vanne de refoulement trop ouverte)"
+    ],
+    "actions": [
+      "Consigner la pompe (PR-PMP-01)",
+      "Vérifier la libre rotation de l'arbre à la main",
+      "Faire contrôler le moteur par un électricien habilité"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-PMP:code:150",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P03 — Surchauffe moteur",
+    "code": "P03",
+    "label": "Surchauffe moteur",
+    "condition": "déclenchement de la sonde PTC du bobinage moteur",
+    "causes": [
+      "Ventilation du moteur obstruée",
+      "Surcharge prolongée",
+      "Température ambiante excessive"
+    ],
+    "actions": [
+      "Laisser refroidir le moteur",
+      "Nettoyer le capot de ventilation du moteur",
+      "Contrôler l'intensité absorbée après redémarrage"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:151",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P04 — Vibrations excessives",
+    "code": "P04",
+    "label": "Vibrations excessives",
+    "condition": "vitesse vibratoire supérieure à 7,1 mm/s (seuil d'arrêt)",
+    "causes": [
+      "Roulement détérioré",
+      "Désalignement important",
+      "Roue endommagée"
+    ],
+    "actions": [
+      "Consigner la pompe",
+      "Contrôler l'alignement (PR-PMP-05)",
+      "Remplacer les roulements si nécessaire (PR-PMP-06)"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:152",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P05 — Pression d'aspiration basse",
+    "code": "P05",
+    "label": "Pression d'aspiration basse",
+    "condition": "pression d'aspiration inférieure à 0,3 bar (risque de cavitation)",
+    "causes": [
+      "Crépine colmatée",
+      "Niveau de bâche trop bas",
+      "Vanne d'aspiration partiellement fermée"
+    ],
+    "actions": [
+      "Nettoyer la crépine d'aspiration (PR-PMP-07)",
+      "Vérifier le niveau de la bâche",
+      "Vérifier que le NPSH disponible reste supérieur à 3,7 m (NPSH requis + 0,5 m)"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:153",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P06 — Fuite à la garniture mécanique",
+    "code": "P06",
+    "label": "Fuite à la garniture mécanique",
+    "condition": "détecteur de fuite du carter de garniture activé",
+    "causes": [
+      "Garniture mécanique usée",
+      "Fonctionnement à sec antérieur",
+      "Joint torique endommagé"
+    ],
+    "actions": [
+      "Consigner la pompe et isoler hydrauliquement",
+      "Remplacer la garniture mécanique (réf. HY-GM-35) selon la procédure PR-PMP-04"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "DEP-PMP:code:154",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P07 — Défaut variateur",
+    "code": "P07",
+    "label": "Défaut variateur",
+    "condition": "défaut interne du variateur HYDRA Control (IGBT, surtension bus continu)",
+    "causes": [
+      "Défaut électronique du variateur",
+      "Surtension réseau"
+    ],
+    "actions": [
+      "Ne pas réarmer",
+      "Consigner l'alimentation et attendre 5 minutes la décharge des condensateurs",
+      "Faire intervenir un électricien habilité (habilitation BR)"
+    ],
+    "level": "électricien habilité"
+  },
+  {
+    "fact_id": "DEP-PMP:code:155",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "DEP-PMP.pdf",
+    "kind": "code",
+    "key": "Code P08 — Défaut capteur de pression",
+    "code": "P08",
+    "label": "Défaut capteur de pression",
+    "condition": "signal du capteur de refoulement hors plage 4-20 mA",
+    "causes": [
+      "Capteur défaillant",
+      "Câble coupé"
+    ],
+    "actions": [
+      "Contrôler le connecteur du capteur",
+      "Remplacer le capteur (réf. HY-PT-25B) si nécessaire"
+    ],
+    "level": "technicien de maintenance"
+  },
+  {
+    "fact_id": "PM-PMP:plan:156",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler l'absence de fuite à la garniture mécanique",
+    "interval": "Hebdomadaire",
+    "operation": "Contrôler l'absence de fuite à la garniture mécanique"
+  },
+  {
+    "fact_id": "PM-PMP:plan:157",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Écouter les bruits anormaux (cavitation, roulements)",
+    "interval": "Hebdomadaire",
+    "operation": "Écouter les bruits anormaux (cavitation, roulements)"
+  },
+  {
+    "fact_id": "PM-PMP:plan:158",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Relever pression et débit",
+    "interval": "Hebdomadaire",
+    "operation": "Relever pression et débit"
+  },
+  {
+    "fact_id": "PM-PMP:plan:159",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Mesurer les vibrations aux paliers",
+    "interval": "Mensuel",
+    "operation": "Mesurer les vibrations aux paliers"
+  },
+  {
+    "fact_id": "PM-PMP:plan:160",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler la température des paliers",
+    "interval": "Mensuel",
+    "operation": "Contrôler la température des paliers"
+  },
+  {
+    "fact_id": "PM-PMP:plan:161",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Regraisser les roulements (15 g de graisse NLGI 2 par roulement)",
+    "interval": "Toutes les 3 000 h",
+    "operation": "Regraisser les roulements (15 g de graisse NLGI 2 par roulement)"
+  },
+  {
+    "fact_id": "PM-PMP:plan:162",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler l'alignement de l'accouplement",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Contrôler l'alignement de l'accouplement"
+  },
+  {
+    "fact_id": "PM-PMP:plan:163",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler l'usure des éléments élastiques de l'accouplement",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Contrôler l'usure des éléments élastiques de l'accouplement"
+  },
+  {
+    "fact_id": "PM-PMP:plan:164",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Nettoyer la crépine d'aspiration",
+    "interval": "Toutes les 8 000 h",
+    "operation": "Nettoyer la crépine d'aspiration"
+  },
+  {
+    "fact_id": "PM-PMP:plan:165",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer les roulements (6308-2Z et 6307-2Z)",
+    "interval": "Toutes les 16 000 h",
+    "operation": "Remplacer les roulements (6308-2Z et 6307-2Z)"
+  },
+  {
+    "fact_id": "PM-PMP:plan:166",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Remplacer la garniture mécanique",
+    "interval": "Toutes les 16 000 h",
+    "operation": "Remplacer la garniture mécanique"
+  },
+  {
+    "fact_id": "PM-PMP:plan:167",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler l'usure de la roue et des bagues d'usure",
+    "interval": "Toutes les 16 000 h",
+    "operation": "Contrôler l'usure de la roue et des bagues d'usure"
+  },
+  {
+    "fact_id": "PM-PMP:plan:168",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Contrôler le fonctionnement du clapet anti-retour",
+    "interval": "Annuel",
+    "operation": "Contrôler le fonctionnement du clapet anti-retour"
+  },
+  {
+    "fact_id": "PM-PMP:plan:169",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PM-PMP.pdf",
+    "kind": "plan",
+    "key": "Vérifier le serrage des ancrages du socle",
+    "interval": "Annuel",
+    "operation": "Vérifier le serrage des ancrages du socle"
+  },
+  {
+    "fact_id": "NOM-PMP:part:170",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-GM-35",
+    "reference": "HY-GM-35",
+    "designation": "Garniture mécanique SiC/carbone, arbre 35 mm",
+    "period": "16 000 h ou sur fuite"
+  },
+  {
+    "fact_id": "NOM-PMP:part:171",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-RLT-6308",
+    "reference": "HY-RLT-6308",
+    "designation": "Roulement 6308-2Z côté accouplement",
+    "period": "16 000 h"
+  },
+  {
+    "fact_id": "NOM-PMP:part:172",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-RLT-6307",
+    "reference": "HY-RLT-6307",
+    "designation": "Roulement 6307-2Z côté pompe",
+    "period": "16 000 h"
+  },
+  {
+    "fact_id": "NOM-PMP:part:173",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-GRS-NLGI2",
+    "reference": "HY-GRS-NLGI2",
+    "designation": "Graisse lithium NLGI 2, cartouche 400 g",
+    "period": "3 000 h"
+  },
+  {
+    "fact_id": "NOM-PMP:part:174",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-ELA-80",
+    "reference": "HY-ELA-80",
+    "designation": "Jeu d'éléments élastiques d'accouplement",
+    "period": "8 000 h ou sur usure"
+  },
+  {
+    "fact_id": "NOM-PMP:part:175",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-JT-80",
+    "reference": "HY-JT-80",
+    "designation": "Joint de corps de pompe",
+    "period": "à chaque ouverture"
+  },
+  {
+    "fact_id": "NOM-PMP:part:176",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-PT-25B",
+    "reference": "HY-PT-25B",
+    "designation": "Capteur de pression 0-25 bar, 4-20 mA",
+    "period": "sur défaut"
+  },
+  {
+    "fact_id": "NOM-PMP:part:177",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "NOM-PMP.pdf",
+    "kind": "part",
+    "key": "HY-RE-200",
+    "reference": "HY-RE-200",
+    "designation": "Roue Ø 200 mm fonte",
+    "period": "sur usure"
+  },
+  {
+    "fact_id": "ELEC-PMP:elec:178",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "ELEC-PMP.pdf",
+    "kind": "elec",
+    "key": "Q0",
+    "detail": "sectionneur général"
+  },
+  {
+    "fact_id": "PR-PMP-01:procedure:179",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "procedure",
+    "key": "Consignation de la pompe",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "objet": "Mettre la pompe en sécurité électrique et hydraulique",
+    "level": "technicien de maintenance",
+    "duration": "20 min",
+    "tools": [
+      "Cadenas de consignation",
+      "VAT"
+    ],
+    "parts": [],
+    "steps": [
+      "Arrêter la pompe depuis le coffret HYDRA Control (touche STOP)",
+      "Ouvrir et cadenasser l'interrupteur-sectionneur du coffret",
+      "Attendre 5 minutes la décharge des condensateurs du variateur",
+      "Fermer et cadenasser les vannes d'aspiration et de refoulement",
+      "Vidanger le corps de pompe par le bouchon de purge en récupérant le liquide",
+      "Vérifier l'absence de pression au manomètre de refoulement",
+      "Apposer l'étiquette de consignation nominative"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-01:step:180",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Arrêter la pompe depuis le coffret HYDRA Control (touche STOP)",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Arrêter la pompe depuis le coffret HYDRA Control (touche STOP)"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:181",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Ouvrir et cadenasser l'interrupteur-sectionneur du coffret",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Ouvrir et cadenasser l'interrupteur-sectionneur du coffret"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:182",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Attendre 5 minutes la décharge des condensateurs du variateur",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Attendre 5 minutes la décharge des condensateurs du variateur"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:183",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Fermer et cadenasser les vannes d'aspiration et de refoulement",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Fermer et cadenasser les vannes d'aspiration et de refoulement"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:184",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Vidanger le corps de pompe par le bouchon de purge en récupérant le liquide",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Vidanger le corps de pompe par le bouchon de purge en récupérant le liquide"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:185",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Vérifier l'absence de pression au manomètre de refoulement",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Vérifier l'absence de pression au manomètre de refoulement"
+  },
+  {
+    "fact_id": "PR-PMP-01:step:186",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-01.pdf",
+    "kind": "step",
+    "key": "Apposer l'étiquette de consignation nominative",
+    "procedure_id": "PR-PMP-01",
+    "title": "Consignation de la pompe",
+    "step": "Apposer l'étiquette de consignation nominative"
+  },
+  {
+    "fact_id": "PR-PMP-02:procedure:187",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "procedure",
+    "key": "Amorçage de la pompe",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "objet": "Remplir la pompe et la conduite d'aspiration avant démarrage",
+    "level": "opérateur formé",
+    "duration": "15 min",
+    "tools": [],
+    "parts": [],
+    "steps": [
+      "Vérifier que la vanne de refoulement est fermée",
+      "Ouvrir complètement la vanne d'aspiration",
+      "Ouvrir la vis de purge d'air au sommet du corps de pompe",
+      "Laisser l'air s'échapper jusqu'à l'écoulement d'un liquide sans bulles",
+      "Refermer la vis de purge",
+      "Démarrer la pompe puis ouvrir progressivement la vanne de refoulement",
+      "Ne jamais démarrer à sec, même brièvement"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-02:step:188",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Vérifier que la vanne de refoulement est fermée",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Vérifier que la vanne de refoulement est fermée"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:189",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Ouvrir complètement la vanne d'aspiration",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Ouvrir complètement la vanne d'aspiration"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:190",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Ouvrir la vis de purge d'air au sommet du corps de pompe",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Ouvrir la vis de purge d'air au sommet du corps de pompe"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:191",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Laisser l'air s'échapper jusqu'à l'écoulement d'un liquide sans bulles",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Laisser l'air s'échapper jusqu'à l'écoulement d'un liquide sans bulles"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:192",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Refermer la vis de purge",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Refermer la vis de purge"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:193",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Démarrer la pompe puis ouvrir progressivement la vanne de refoulement",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Démarrer la pompe puis ouvrir progressivement la vanne de refoulement"
+  },
+  {
+    "fact_id": "PR-PMP-02:step:194",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-02.pdf",
+    "kind": "step",
+    "key": "Ne jamais démarrer à sec, même brièvement",
+    "procedure_id": "PR-PMP-02",
+    "title": "Amorçage de la pompe",
+    "step": "Ne jamais démarrer à sec, même brièvement"
+  },
+  {
+    "fact_id": "PR-PMP-03:procedure:195",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "procedure",
+    "key": "Regraissage des roulements",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "objet": "Regraisser les paliers (avertissement W01, toutes les 3 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "15 min",
+    "tools": [
+      "Pompe à graisse",
+      "Chiffon"
+    ],
+    "parts": [
+      "HY-GRS-NLGI2"
+    ],
+    "steps": [
+      "Le regraissage s'effectue pompe en marche, en restant hors de portée des pièces en rotation",
+      "Nettoyer les graisseurs des deux paliers",
+      "Injecter 15 g de graisse lithium NLGI 2 par roulement (environ 10 coups de pompe)",
+      "Ne pas sur-graisser : un excès provoque un échauffement (avertissement W03)",
+      "Surveiller la température des paliers pendant 1 heure : une hausse temporaire jusqu'à 70 °C est normale",
+      "Acquitter W01 dans le menu Maintenance"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-03:step:196",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Le regraissage s'effectue pompe en marche, en restant hors de portée des pièces en rotation",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Le regraissage s'effectue pompe en marche, en restant hors de portée des pièces en rotation"
+  },
+  {
+    "fact_id": "PR-PMP-03:step:197",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Nettoyer les graisseurs des deux paliers",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Nettoyer les graisseurs des deux paliers"
+  },
+  {
+    "fact_id": "PR-PMP-03:step:198",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Injecter 15 g de graisse lithium NLGI 2 par roulement (environ 10 coups de pompe)",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Injecter 15 g de graisse lithium NLGI 2 par roulement (environ 10 coups de pompe)"
+  },
+  {
+    "fact_id": "PR-PMP-03:step:199",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Ne pas sur-graisser : un excès provoque un échauffement (avertissement W03)",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Ne pas sur-graisser : un excès provoque un échauffement (avertissement W03)"
+  },
+  {
+    "fact_id": "PR-PMP-03:step:200",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Surveiller la température des paliers pendant 1 heure : une hausse temporaire jusqu'à 70 °C est normale",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Surveiller la température des paliers pendant 1 heure : une hausse temporaire jusqu'à 70 °C est normale"
+  },
+  {
+    "fact_id": "PR-PMP-03:step:201",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-03.pdf",
+    "kind": "step",
+    "key": "Acquitter W01 dans le menu Maintenance",
+    "procedure_id": "PR-PMP-03",
+    "title": "Regraissage des roulements",
+    "step": "Acquitter W01 dans le menu Maintenance"
+  },
+  {
+    "fact_id": "PR-PMP-04:procedure:202",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "procedure",
+    "key": "Remplacement de la garniture mécanique",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "objet": "Remplacer la garniture mécanique (défaut P06 ou 16 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "3 h",
+    "tools": [
+      "Extracteur",
+      "Clé dynamométrique",
+      "Comparateur"
+    ],
+    "parts": [
+      "HY-GM-35",
+      "HY-JT-80"
+    ],
+    "steps": [
+      "Consigner la pompe selon PR-PMP-01",
+      "Déposer le protecteur d'accouplement et désaccoupler le moteur",
+      "Déposer l'ensemble support-palier et roue (construction process : le corps reste sur la tuyauterie)",
+      "Débloquer l'écrou de roue (filetage à gauche) et extraire la roue",
+      "Extraire la garniture usagée et nettoyer le logement",
+      "Monter la garniture neuve HY-GM-35 sans toucher les faces de friction, lubrifier les joints toriques à l'eau savonneuse",
+      "Remonter la roue en serrant l'écrou au couple de 60 N·m",
+      "Remonter l'ensemble avec un joint de corps neuf HY-JT-80 (vis serrées en croix à 85 N·m)",
+      "Réaligner l'accouplement selon PR-PMP-05",
+      "Amorcer (PR-PMP-02), redémarrer et contrôler l'absence de fuite pendant 30 minutes"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-04:step:203",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Consigner la pompe selon PR-PMP-01",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Consigner la pompe selon PR-PMP-01"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:204",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Déposer le protecteur d'accouplement et désaccoupler le moteur",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Déposer le protecteur d'accouplement et désaccoupler le moteur"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:205",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Déposer l'ensemble support-palier et roue (construction process : le corps reste sur la tuyauterie)",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Déposer l'ensemble support-palier et roue (construction process : le corps reste sur la tuyauterie)"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:206",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Débloquer l'écrou de roue (filetage à gauche) et extraire la roue",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Débloquer l'écrou de roue (filetage à gauche) et extraire la roue"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:207",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Extraire la garniture usagée et nettoyer le logement",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Extraire la garniture usagée et nettoyer le logement"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:208",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Monter la garniture neuve HY-GM-35 sans toucher les faces de friction, lubrifier les joints toriques à l'eau savonneuse",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Monter la garniture neuve HY-GM-35 sans toucher les faces de friction, lubrifier les joints toriques à l'eau savonneuse"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:209",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Remonter la roue en serrant l'écrou au couple de 60 N·m",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Remonter la roue en serrant l'écrou au couple de 60 N·m"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:210",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Remonter l'ensemble avec un joint de corps neuf HY-JT-80 (vis serrées en croix à 85 N·m)",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Remonter l'ensemble avec un joint de corps neuf HY-JT-80 (vis serrées en croix à 85 N·m)"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:211",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Réaligner l'accouplement selon PR-PMP-05",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Réaligner l'accouplement selon PR-PMP-05"
+  },
+  {
+    "fact_id": "PR-PMP-04:step:212",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-04.pdf",
+    "kind": "step",
+    "key": "Amorcer (PR-PMP-02), redémarrer et contrôler l'absence de fuite pendant 30 minutes",
+    "procedure_id": "PR-PMP-04",
+    "title": "Remplacement de la garniture mécanique",
+    "step": "Amorcer (PR-PMP-02), redémarrer et contrôler l'absence de fuite pendant 30 minutes"
+  },
+  {
+    "fact_id": "PR-PMP-05:procedure:213",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "procedure",
+    "key": "Alignement de l'accouplement",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "objet": "Aligner l'arbre moteur et l'arbre de pompe",
+    "level": "technicien de maintenance",
+    "duration": "1 h",
+    "tools": [
+      "Aligneur laser ou comparateurs",
+      "Cales calibrées"
+    ],
+    "parts": [],
+    "steps": [
+      "Consigner la pompe selon PR-PMP-01",
+      "Déposer le protecteur d'accouplement",
+      "Monter l'aligneur laser sur les deux arbres",
+      "Mesurer les défauts angulaire et radial",
+      "Tolérances : défaut radial inférieur à 0,05 mm et défaut angulaire inférieur à 0,05 mm/100 mm",
+      "Corriger par cales sous les pattes du moteur et par déplacement latéral",
+      "Serrer les vis des pattes moteur au couple de 50 N·m puis remesurer",
+      "Remonter le protecteur d'accouplement avant toute remise en marche"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-05:step:214",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Consigner la pompe selon PR-PMP-01",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Consigner la pompe selon PR-PMP-01"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:215",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Déposer le protecteur d'accouplement",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Déposer le protecteur d'accouplement"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:216",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Monter l'aligneur laser sur les deux arbres",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Monter l'aligneur laser sur les deux arbres"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:217",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Mesurer les défauts angulaire et radial",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Mesurer les défauts angulaire et radial"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:218",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Tolérances : défaut radial inférieur à 0,05 mm et défaut angulaire inférieur à 0,05 mm/100 mm",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Tolérances : défaut radial inférieur à 0,05 mm et défaut angulaire inférieur à 0,05 mm/100 mm"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:219",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Corriger par cales sous les pattes du moteur et par déplacement latéral",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Corriger par cales sous les pattes du moteur et par déplacement latéral"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:220",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Serrer les vis des pattes moteur au couple de 50 N·m puis remesurer",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Serrer les vis des pattes moteur au couple de 50 N·m puis remesurer"
+  },
+  {
+    "fact_id": "PR-PMP-05:step:221",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-05.pdf",
+    "kind": "step",
+    "key": "Remonter le protecteur d'accouplement avant toute remise en marche",
+    "procedure_id": "PR-PMP-05",
+    "title": "Alignement de l'accouplement",
+    "step": "Remonter le protecteur d'accouplement avant toute remise en marche"
+  },
+  {
+    "fact_id": "PR-PMP-06:procedure:222",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "procedure",
+    "key": "Remplacement des roulements",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "objet": "Remplacer les roulements du support-palier (P04, W03 persistant ou 16 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "4 h",
+    "tools": [
+      "Extracteur",
+      "Chauffe-roulement à induction"
+    ],
+    "parts": [
+      "HY-RLT-6308",
+      "HY-RLT-6307"
+    ],
+    "steps": [
+      "Consigner la pompe et déposer l'ensemble support-palier (voir PR-PMP-04)",
+      "Extraire les roulements usagés avec l'extracteur",
+      "Chauffer les roulements neufs à 110 °C maximum au chauffe-roulement à induction",
+      "Monter le 6308-2Z côté accouplement et le 6307-2Z côté pompe en butée",
+      "Laisser refroidir puis vérifier la libre rotation de l'arbre",
+      "Remonter et réaligner (PR-PMP-05), puis mesurer les vibrations après 1 heure de marche"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-06:step:223",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Consigner la pompe et déposer l'ensemble support-palier (voir PR-PMP-04)",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Consigner la pompe et déposer l'ensemble support-palier (voir PR-PMP-04)"
+  },
+  {
+    "fact_id": "PR-PMP-06:step:224",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Extraire les roulements usagés avec l'extracteur",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Extraire les roulements usagés avec l'extracteur"
+  },
+  {
+    "fact_id": "PR-PMP-06:step:225",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Chauffer les roulements neufs à 110 °C maximum au chauffe-roulement à induction",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Chauffer les roulements neufs à 110 °C maximum au chauffe-roulement à induction"
+  },
+  {
+    "fact_id": "PR-PMP-06:step:226",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Monter le 6308-2Z côté accouplement et le 6307-2Z côté pompe en butée",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Monter le 6308-2Z côté accouplement et le 6307-2Z côté pompe en butée"
+  },
+  {
+    "fact_id": "PR-PMP-06:step:227",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Laisser refroidir puis vérifier la libre rotation de l'arbre",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Laisser refroidir puis vérifier la libre rotation de l'arbre"
+  },
+  {
+    "fact_id": "PR-PMP-06:step:228",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-06.pdf",
+    "kind": "step",
+    "key": "Remonter et réaligner (PR-PMP-05), puis mesurer les vibrations après 1 heure de marche",
+    "procedure_id": "PR-PMP-06",
+    "title": "Remplacement des roulements",
+    "step": "Remonter et réaligner (PR-PMP-05), puis mesurer les vibrations après 1 heure de marche"
+  },
+  {
+    "fact_id": "PR-PMP-07:procedure:229",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "procedure",
+    "key": "Nettoyage de la crépine d'aspiration",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "objet": "Nettoyer la crépine (W04, P05 ou 8 000 h)",
+    "level": "technicien de maintenance",
+    "duration": "45 min",
+    "tools": [
+      "Brosse",
+      "Bac de rétention"
+    ],
+    "parts": [],
+    "steps": [
+      "Consigner la pompe selon PR-PMP-01",
+      "Ouvrir le couvercle du filtre d'aspiration",
+      "Extraire le panier et le nettoyer à l'eau claire avec la brosse",
+      "Contrôler l'état du tamis (remplacer si déchiré) et du joint de couvercle",
+      "Remonter, amorcer la pompe (PR-PMP-02) et redémarrer"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-07:step:230",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "step",
+    "key": "Consigner la pompe selon PR-PMP-01",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "step": "Consigner la pompe selon PR-PMP-01"
+  },
+  {
+    "fact_id": "PR-PMP-07:step:231",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "step",
+    "key": "Ouvrir le couvercle du filtre d'aspiration",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "step": "Ouvrir le couvercle du filtre d'aspiration"
+  },
+  {
+    "fact_id": "PR-PMP-07:step:232",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "step",
+    "key": "Extraire le panier et le nettoyer à l'eau claire avec la brosse",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "step": "Extraire le panier et le nettoyer à l'eau claire avec la brosse"
+  },
+  {
+    "fact_id": "PR-PMP-07:step:233",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "step",
+    "key": "Contrôler l'état du tamis (remplacer si déchiré) et du joint de couvercle",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "step": "Contrôler l'état du tamis (remplacer si déchiré) et du joint de couvercle"
+  },
+  {
+    "fact_id": "PR-PMP-07:step:234",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-07.pdf",
+    "kind": "step",
+    "key": "Remonter, amorcer la pompe (PR-PMP-02) et redémarrer",
+    "procedure_id": "PR-PMP-07",
+    "title": "Nettoyage de la crépine d'aspiration",
+    "step": "Remonter, amorcer la pompe (PR-PMP-02) et redémarrer"
+  },
+  {
+    "fact_id": "PR-PMP-08:procedure:235",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "procedure",
+    "key": "Acquittement d'un défaut",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "objet": "Remettre en service après un arrêt sur défaut (voyant TRIP rouge)",
+    "level": "technicien de maintenance",
+    "duration": "10 min",
+    "tools": [],
+    "parts": [],
+    "steps": [
+      "Noter le code affiché (P01 à P08) et consulter le guide DEP-PMP",
+      "Éliminer la cause du défaut",
+      "Appuyer sur la touche ACK du coffret : le voyant TRIP s'éteint",
+      "Redémarrer et vérifier pression, débit et intensité",
+      "Si le voyant TRIP clignote (P07), ne pas acquitter : appeler un électricien habilité",
+      "Au-delà de deux défauts identiques en 24 h, ouvrir un ticket de maintenance"
+    ]
+  },
+  {
+    "fact_id": "PR-PMP-08:step:236",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Noter le code affiché (P01 à P08) et consulter le guide DEP-PMP",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Noter le code affiché (P01 à P08) et consulter le guide DEP-PMP"
+  },
+  {
+    "fact_id": "PR-PMP-08:step:237",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Éliminer la cause du défaut",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Éliminer la cause du défaut"
+  },
+  {
+    "fact_id": "PR-PMP-08:step:238",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Appuyer sur la touche ACK du coffret : le voyant TRIP s'éteint",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Appuyer sur la touche ACK du coffret : le voyant TRIP s'éteint"
+  },
+  {
+    "fact_id": "PR-PMP-08:step:239",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Redémarrer et vérifier pression, débit et intensité",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Redémarrer et vérifier pression, débit et intensité"
+  },
+  {
+    "fact_id": "PR-PMP-08:step:240",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Si le voyant TRIP clignote (P07), ne pas acquitter : appeler un électricien habilité",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Si le voyant TRIP clignote (P07), ne pas acquitter : appeler un électricien habilité"
+  },
+  {
+    "fact_id": "PR-PMP-08:step:241",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "PR-PMP-08.pdf",
+    "kind": "step",
+    "key": "Au-delà de deux défauts identiques en 24 h, ouvrir un ticket de maintenance",
+    "procedure_id": "PR-PMP-08",
+    "title": "Acquittement d'un défaut",
+    "step": "Au-delà de deux défauts identiques en 24 h, ouvrir un ticket de maintenance"
+  },
+  {
+    "fact_id": "BS-PMP-2025-01:bulletin:242",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "BS-PMP-2025-01.pdf",
+    "kind": "bulletin",
+    "key": "Ce bulletin concerne toutes les pompes HYDRA PC-80 fabriquées avant 2024.",
+    "text": "Ce bulletin concerne toutes les pompes HYDRA PC-80 fabriquées avant 2024."
+  },
+  {
+    "fact_id": "BS-PMP-2025-01:bulletin:243",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "BS-PMP-2025-01.pdf",
+    "kind": "bulletin",
+    "key": "La garniture mécanique HY-GM-35 indice B remplace l'indice A : faces en carbure de silicium sur carbure de silicium pour les liquides chargés.",
+    "text": "La garniture mécanique HY-GM-35 indice B remplace l'indice A : faces en carbure de silicium sur carbure de silicium pour les liquides chargés."
+  },
+  {
+    "fact_id": "BS-PMP-2025-01:bulletin:244",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "BS-PMP-2025-01.pdf",
+    "kind": "bulletin",
+    "key": "Les pompes PMP-201 et PMP-202 (fabriquées en 2022) doivent recevoir la garniture indice B lors du prochain remplacement.",
+    "text": "Les pompes PMP-201 et PMP-202 (fabriquées en 2022) doivent recevoir la garniture indice B lors du prochain remplacement."
+  },
+  {
+    "fact_id": "BS-PMP-2025-01:bulletin:245",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "BS-PMP-2025-01.pdf",
+    "kind": "bulletin",
+    "key": "La pompe PMP-203 (fabriquée en 2024) est déjà équipée de l'indice B.",
+    "text": "La pompe PMP-203 (fabriquée en 2024) est déjà équipée de l'indice B."
+  },
+  {
+    "fact_id": "BS-PMP-2025-01:bulletin:246",
+    "family": "pompe",
+    "model": "HYDRA PC-80",
+    "doc_file": "BS-PMP-2025-01.pdf",
+    "kind": "bulletin",
+    "key": "Le firmware 1.5 du coffret HYDRA Control abaisse le seuil d'alerte vibratoire W02 de 4,5 mm/s à 4,0 mm/s.",
+    "text": "Le firmware 1.5 du coffret HYDRA Control abaisse le seuil d'alerte vibratoire W02 de 4,5 mm/s à 4,0 mm/s."
+  }
+]
