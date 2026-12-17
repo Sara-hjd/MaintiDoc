@@ -103,10 +103,23 @@ Dans l'interface, le mode **Assistant V2 (texte + photo)** accepte une photo du 
 (droits d'accès) et le choix du reranker ; la réponse affiche citations, confiance, incertitudes,
 consignes de sécurité et, si la photo est ambiguë, une demande de clarification.
 
+## Étape 3 — V3 : workflow LangGraph, serveur MCP, validation humaine
+
+```bash
+python -m mcp_server.server --http 8765   # (optionnel) serveur MCP seul, pour MCP Inspector
+python -m scripts.demo_v3                 # scénario de bout en bout en terminal
+streamlit run ui/app.py                   # mode « Assistant V3 (agentique + MCP) »
+```
+
+Le graphe consulte la documentation, puis l'historique de l'équipement via MCP, et propose un
+brouillon de ticket. Il **s'interrompt** jusqu'à l'approbation humaine (approuver / modifier /
+refuser). Le ticket n'est créé que si le serveur MCP valide le jeton d'approbation, qui est lié à
+l'approbateur et au contenu exact. Détails : [docs/NOTE_TECHNIQUE_ETAPE3.md](docs/NOTE_TECHNIQUE_ETAPE3.md).
+
 ## État du projet
 
 - Étape 0 : initialisation ✅
 - Partie I : RAG multimodal agentique ✅ (voir la note technique)
 - Étape 2 : multimodalité (photos), reranker adapté, sorties structurées ✅ (voir [docs/NOTE_TECHNIQUE_ETAPE2.md](docs/NOTE_TECHNIQUE_ETAPE2.md))
-- Étape 3 : orchestration LangGraph + serveur MCP + validation humaine des tickets — à faire
+- Étape 3 : workflow LangGraph, serveur et client MCP, validation humaine, contrôles d'accès ✅
 - Étape 4 : bot Telegram/Discord, sécurité, Docker Compose complet — à faire
