@@ -76,8 +76,12 @@ with st.sidebar:
         st.info("Aucun document indexé (PGVector démarré ? `docker compose up -d`).")
 
     st.subheader("3. Mode de réponse")
-    mode = st.radio("Mode", ["Assistant V2 (texte + photo)", "Agent LangChain (outils)", "RAG simple"],
-                    label_visibility="collapsed")
+    mode = st.radio("Mode", ["Assistant V3 (agentique + MCP)", "Assistant V2 (texte + photo)",
+                             "Agent LangChain (outils)", "RAG simple"], label_visibility="collapsed")
+    from gmao.users import USERS
+    user_id = st.selectbox("Utilisateur connecté (V3)", list(USERS), index=1,
+                           format_func=lambda u: USERS[u]["name"],
+                           help="Identité transmise au serveur MCP (jeton signé). Un opérateur ne peut pas approuver.")
     show_steps = st.checkbox("Afficher le détail (outils, requêtes, durées)", value=True)
     from retrieval.access import ROLE_LEVELS
     role = st.selectbox("Rôle de l'utilisateur (droits d'accès)", list(ROLE_LEVELS), index=1,
@@ -153,6 +157,57 @@ def _render_v2(v2: dict) -> None:
             st.markdown(f"**Reranker** : `{v2['reranker']}` · **rôle** : `{v2['role']}` · **durées** : {v2['timings']}")
 
 
+def _v3_message(r: dict) -> dict:
+    """Message de chat à partir du résultat du workflow LangGraph (terminé ou en attente d'approbation)."""
+    st_ = r["state"]
+    doc = st_.get("doc", {})
+    sources = [{"text": s["text"], "score": 0.0, "metadata": {"source": s["source"], "page": s["page"]}}
+               for s in doc.get("sources", [])]
+    msg = {"role": "assistant", "sources": sources, "steps": [], "v3": {"trace": st_.get("trace", []),
+                                                                        "thread_id": r["thread_id"]}}
+    if r["pending_approval"]:
+        msg["content"] = doc.get("answer", "") + "\n\n⏸️ **Un brouillon de ticket attend votre validation** (ci-dessous)."
+        st.session_state.pending = {"thread_id": r["thread_id"], "draft": r["pending_approval"]["draft"],
+                                    "msg_index": len(st.session_state.history)}
+    else:
+        msg["content"] = st_.get("final_answer", doc.get("answer", ""))
+    return msg
+
+
+def _render_approval_panel() -> None:
+    """Validation humaine (L3.5) : rien n'est créé tant qu'un humain habilité n'a pas approuvé."""
+    p = st.session_state.get("pending")
+    if not p:
+        return
+    d = p["draft"]
+    with st.container(border=True):
+        st.subheader(f"🎫 Brouillon de ticket — {d['equipment_id']}")
+        st.caption(f"Justification : {d['reason']}")
+        title = st.text_input("Titre", d["title"])
+        desc = st.text_area("Description", d["description"], height=150)
+        prios = ["basse", "normale", "haute", "urgente"]
+        prio = st.selectbox("Priorité", prios, index=prios.index(d["priority"]))
+        from gmao.users import USERS
+        approver = st.selectbox("Approbateur", list(USERS), index=list(USERS).index(user_id),
+                                format_func=lambda u: f"{USERS[u]['name']} — rôle {USERS[u]['role']}")
+        c1, c2 = st.columns(2)
+        action = None
+        if c1.button("✅ Approuver et créer le ticket", type="primary", use_container_width=True):
+            edited = (title, desc, prio) != (d["title"], d["description"], d["priority"])
+            action = ("edit", {"title": title, "description": desc, "priority": prio}) if edited else ("approve", {})
+        if c2.button("❌ Refuser", use_container_width=True):
+            action = ("reject", {})
+        if action:
+            from workflow.graph import resume
+            with st.spinner("Création du ticket via le serveur MCP…"):
+                r = resume(p["thread_id"], user_id=approver, action=action[0], **action[1])
+            m = st.session_state.history[p["msg_index"]]
+            m["content"] = r["state"].get("final_answer", m["content"])
+            m["v3"]["trace"] = r["state"].get("trace", [])
+            st.session_state.pending = None
+            st.rerun()
+
+
 def _render_message(msg: dict) -> None:
     with st.chat_message(msg["role"]):
         if msg.get("photo") and Path(msg["photo"]).exists():
@@ -160,6 +215,11 @@ def _render_message(msg: dict) -> None:
         st.markdown(msg["content"])
         if msg.get("v2"):
             _render_v2(msg["v2"])
+        if msg.get("v3") and show_steps:
+            with st.expander(f"🔀 Workflow LangGraph ({len(msg['v3']['trace'])} étapes)"):
+                for t in msg["v3"]["trace"]:
+                    st.markdown(f"- {t}")
+                st.caption(f"thread_id : `{msg['v3']['thread_id']}`")
         if msg["role"] == "assistant":
             imgs = [s["metadata"]["image_path"] for s in msg.get("sources", [])
                     if s["metadata"].get("type") == "image"
@@ -177,12 +237,13 @@ st.caption("Exemples : *Que signifie le code E02 sur le compresseur ?* · *Voyan
            "pompe, que faire ?* · *Couple de serrage du couvercle du séparateur ?* · ou joignez une photo du panneau.")
 
 photo_file = None
-if mode.startswith("Assistant V2"):
+if mode.startswith(("Assistant V2", "Assistant V3")):
     photo_file = st.file_uploader("📷 Photo de l'équipement (optionnelle, jointe à la prochaine question)",
                                   type=["jpg", "jpeg", "png"], key=f"photo_{len(st.session_state.history)}")
 
 for m in st.session_state.history:
     _render_message(m)
+_render_approval_panel()
 
 question = st.chat_input("Votre question…")
 if question:
@@ -197,7 +258,11 @@ if question:
     _warmup()
     with st.spinner("Recherche dans la documentation et génération…"):
         try:
-            if mode.startswith("Assistant V2"):
+            if mode.startswith("Assistant V3"):
+                from workflow.graph import start
+                r = start(question, user_id=user_id, photo_path=photo_path)
+                msg = _v3_message(r)
+            elif mode.startswith("Assistant V2"):
                 from llm.multimodal_rag import answer_v2
                 from llm.photo_analyzer import summary
                 r = answer_v2(question, photo_path=photo_path, role=role, rerank_model=rerank_choice)
@@ -223,3 +288,5 @@ if question:
             msg = {"role": "assistant", "content": f"⚠️ Erreur : {exc}", "sources": [], "steps": []}
     st.session_state.history.append(msg)
     _render_message(msg)
+    if st.session_state.get("pending"):
+        st.rerun()  # affiche le panneau d'approbation
