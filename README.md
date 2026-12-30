@@ -116,10 +116,24 @@ brouillon de ticket. Il **s'interrompt** jusqu'à l'approbation humaine (approuv
 refuser). Le ticket n'est créé que si le serveur MCP valide le jeton d'approbation, qui est lié à
 l'approbateur et au contenu exact. Détails : [docs/NOTE_TECHNIQUE_ETAPE3.md](docs/NOTE_TECHNIQUE_ETAPE3.md).
 
+## Étape 4 — V4 : API, bot Telegram, sécurité, déploiement
+
+```bash
+uvicorn api.main:app --port 8010                      # API (documentation : http://localhost:8010/docs)
+python -m api.store link telegram <id> tech.amine     # lier un compte Telegram à un utilisateur
+python -m bot.telegram_bot                            # bot (TELEGRAM_BOT_TOKEN dans .env)
+docker compose --profile app up -d --build            # déploiement complet
+python -m scripts.evaluate_scenarios                  # évaluation sur ~150 scénarios
+```
+
+Documentation : [guide d'installation](docs/GUIDE_INSTALLATION.md),
+[guide utilisateur](docs/GUIDE_UTILISATEUR.md),
+[note technique de l'étape 4](docs/NOTE_TECHNIQUE_ETAPE4.md).
+
 ## État du projet
 
 - Étape 0 : initialisation ✅
 - Partie I : RAG multimodal agentique ✅ (voir la note technique)
 - Étape 2 : multimodalité (photos), reranker adapté, sorties structurées ✅ (voir [docs/NOTE_TECHNIQUE_ETAPE2.md](docs/NOTE_TECHNIQUE_ETAPE2.md))
 - Étape 3 : workflow LangGraph, serveur et client MCP, validation humaine, contrôles d'accès ✅
-- Étape 4 : bot Telegram/Discord, sécurité, Docker Compose complet — à faire
+- Étape 4 : API FastAPI avec identités, bot Telegram, garde-fous, Docker Compose, évaluation ✅
