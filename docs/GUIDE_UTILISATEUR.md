@@ -35,13 +35,22 @@ Une réponse avec photo peut prendre une à deux minutes, car le modèle tourne 
 
 ## 3. Interface web (http://localhost:8501)
 
-- **Assistant V3 (agentique + MCP)** : choisissez l'utilisateur connecté, posez la
-  question, et joignez éventuellement une photo. Si un ticket est utile, un panneau
-  s'affiche. Vous pouvez y modifier le titre, la description ou la priorité, puis
-  approuver ou refuser.
-- **Assistant V2 (texte + photo)** : questions documentaires avec photo, choix du rôle
-  et du reranker.
-- **Agent LangChain** et **RAG simple** : modes de la Partie I.
+1. **Utilisateur connecté** (barre latérale) : le rôle en découle. Il détermine les documents
+   accessibles et le droit d'approuver un ticket.
+2. **Mode** :
+   - **🎫 Assistant complet (V3)** : documentation, historique de l'équipement et brouillon de
+     ticket. Les étapes s'affichent en direct. Si un ticket est utile, un panneau permet de
+     modifier le titre, la description et la priorité, puis d'**approuver** ou de **refuser**.
+     L'approbation est faite au nom de l'utilisateur connecté.
+   - **📷 Questions et photos (V2)** : questions documentaires, photo facultative, choix du reranker.
+   - **🧠 Agent LangChain** et **📚 RAG simple** : modes de la Partie I. Le rôle s'y applique aussi.
+3. **Photo** : encadré « 📷 Joindre une photo du panneau », avec une photo prise sur le terrain
+   ou une photo de test. Un aperçu s'affiche, et la photo n'est jointe qu'à la question
+   suivante.
+4. **Exemples** : sur une conversation vide, des boutons lancent des questions types.
+5. **Afficher le détail technique** : outils appelés, requêtes, trace du workflow, durées.
+6. **État des services** : si un service est arrêté, la barre latérale l'indique avec la
+   commande à lancer.
 
 ## 4. Bien lire une réponse
 

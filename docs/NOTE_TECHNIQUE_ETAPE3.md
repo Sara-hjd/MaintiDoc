@@ -13,7 +13,7 @@ qu'**après approbation humaine explicite**.
 | L3.3 Client MCP intégré | Client stdio (initialize → tools/list → tools/call) appelé par le workflow | [mcp_server/client.py](../mcp_server/client.py) |
 | L3.4 Génération de brouillons de tickets | Le LLM produit un `TicketDecision` (Pydantic) fondé sur la documentation et l'historique | `decider` dans [workflow/graph.py](../workflow/graph.py) |
 | L3.5 Validation humaine et contrôles d'accès | `interrupt()` + jeton d'approbation lié au contenu et à l'utilisateur, vérifié par le serveur | [gmao/security.py](../gmao/security.py), [gmao/service.py](../gmao/service.py) |
-| L3.6 Démonstration de bout en bout | Interface Streamlit (mode V3) et script terminal | [ui/app.py](../ui/app.py), [scripts/demo_v3.py](../scripts/demo_v3.py) |
+| L3.6 Démonstration de bout en bout | Interface Streamlit (mode « Assistant complet (V3) », étapes en direct, panneau de validation au nom de l'utilisateur connecté) et script terminal | [ui/app.py](../ui/app.py), [scripts/demo_v3.py](../scripts/demo_v3.py) |
 
 ## 2. Graphe d'états (LangGraph)
 

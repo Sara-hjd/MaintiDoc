@@ -14,7 +14,7 @@ clarification explicite si elle est ambiguë.
 | L2.3 Jeu de données d'adaptation | Exemples vérifiés automatiquement, découpés par fait | [scripts/build_dataset.py](../scripts/build_dataset.py), `data/dataset/` |
 | L2.4 Reranker adapté et versionné | mMiniLM multilingue fine-tuné, avec une fiche de version | [scripts/train_reranker.py](../scripts/train_reranker.py), `models/reranker-maintidoc-vN/` |
 | L2.5 Rapport comparatif des métriques | Sans reranker / reranker initial / reranker adapté : nDCG@5, MRR@10 | [RAPPORT_METRIQUES_ETAPE2.md](RAPPORT_METRIQUES_ETAPE2.md) |
-| L2.6 Application V2 texte + photo | Streamlit, mode « Assistant V2 » ; évaluation sur des photos de test | [ui/app.py](../ui/app.py), [EXEMPLES_V2.md](EXEMPLES_V2.md) |
+| L2.6 Application V2 texte + photo | Streamlit, mode « Questions et photos (V2) » ; évaluation sur des photos de test | [ui/app.py](../ui/app.py), [EXEMPLES_V2.md](EXEMPLES_V2.md) |
 
 ## 2. Corpus documentaire fictif
 
