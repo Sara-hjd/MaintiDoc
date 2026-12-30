@@ -279,18 +279,29 @@ def _result(app, config) -> dict:
             "pending_approval": pending[0] if pending else None}
 
 
-def start(question: str, user_id: str, photo_path: str | None = None, thread_id: str | None = None) -> dict:
+def _run(app, payload, config, on_step) -> None:
+    """Exécute le graphe ; `on_step(nœud)` est appelé à la fin de chaque nœud (progression en direct)."""
+    if on_step is None:
+        app.invoke(payload, config)
+        return
+    for chunk in app.stream(payload, config, stream_mode="updates"):
+        for node in chunk:
+            on_step(node)
+
+
+def start(question: str, user_id: str, photo_path: str | None = None, thread_id: str | None = None,
+          on_step=None) -> dict:
     user = get_user(user_id)
     config = {"configurable": {"thread_id": thread_id or str(uuid.uuid4())}}
     app = get_app()
-    app.invoke({"question": question, "photo_path": photo_path, "user_id": user["user_id"],
-                "role": user["role"]}, config)
+    _run(app, {"question": question, "photo_path": photo_path, "user_id": user["user_id"],
+               "role": user["role"]}, config, on_step)
     return _result(app, config)
 
 
-def resume(thread_id: str, user_id: str, action: str, **edits) -> dict:
+def resume(thread_id: str, user_id: str, action: str, on_step=None, **edits) -> dict:
     """Reprend un workflow suspendu : action = approve | edit | reject."""
     config = {"configurable": {"thread_id": thread_id}}
     app = get_app()
-    app.invoke(Command(resume={"action": action, "user_id": user_id, **edits}), config)
+    _run(app, Command(resume={"action": action, "user_id": user_id, **edits}), config, on_step)
     return _result(app, config)

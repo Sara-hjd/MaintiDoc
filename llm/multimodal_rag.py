@@ -193,9 +193,14 @@ def generate(question: str, hits: list[Hit], analysis: PhotoAnalysis | None,
 
 
 def answer_v2(question: str, photo_path: str | None = None, role: str = DEFAULT_ROLE,
-              rerank_model: str | None = "adapted", k_candidates: int = 20, top_n: int = 5) -> V2Result:
+              rerank_model: str | None = "adapted", k_candidates: int = 20, top_n: int = 5,
+              progress=None) -> V2Result:
+    """`progress(message)` : rappel facultatif à chaque étape (affichage en direct dans l'interface)."""
     t = {}
+    say = progress or (lambda _msg: None)
     t0 = time.time()
+    if photo_path:
+        say("Analyse de la photo par le VLM")
     analysis = analyze_photo(photo_path, question) if photo_path else None
     t["analyse_photo_s"] = round(time.time() - t0, 1)
 
@@ -206,6 +211,7 @@ def answer_v2(question: str, photo_path: str | None = None, role: str = DEFAULT_
 
     t0 = time.time()
     visual = any(w in question.lower() for w in ("figure", "schéma", "schema", "coupe", "vue"))
+    say("Recherche dans la documentation" + (f" (famille : {family})" if family else ""))
     candidates = retrieve_candidates(queries, role, family, k=k_candidates, with_images=visual)
     code = analysis.display_code if analysis and analysis.display_code else None
     pinned = exact_code_hits(code, role, family) if code else []
@@ -217,6 +223,7 @@ def answer_v2(question: str, photo_path: str | None = None, role: str = DEFAULT_
     t["recherche_rerank_s"] = round(time.time() - t0, 1)
 
     t0 = time.time()
+    say("Rédaction de la réponse sourcée")
     ans = _validate(generate(question, hits, analysis, evidence), len(hits), analysis, hits)
     if not ans.citations and not ans.needs_clarification:
         # Réponse non vérifiable : une seule régénération avec un rappel explicite de citer
