@@ -38,14 +38,15 @@ VISUAL_HINTS = ("figure", "fig.", "schéma", "schema", "diagram", "image", "phot
                  "montre", "show", "architecture", "voyant", "panneau")
 
 
-def answer(question: str, k: int = 5, n_images: int = 2, source: str | None = None) -> RAGAnswer:
+def answer(question: str, k: int = 5, n_images: int = 2, source: str | None = None,
+           role: str | None = None) -> RAGAnswer:
     # Les descriptions VLM des figures sont dans l'index texte : elles remontent
     # naturellement si elles sont pertinentes.
-    hits = search_text(question, k=k, source=source)
+    hits = search_text(question, k=k, source=source, role=role)
     # Question visuelle -> on ajoute la recherche CLIP fusionnée (texte -> image).
     if any(w in question.lower() for w in VISUAL_HINTS):
         seen = {h.metadata.get("image_path") for h in hits if h.type == "image"}
-        for img in search_images(question, k=n_images, source=source):
+        for img in search_images(question, k=n_images, source=source, role=role):
             if img.metadata.get("image_path") not in seen:
                 hits.append(img)
     context = format_context(hits)

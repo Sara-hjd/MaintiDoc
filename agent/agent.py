@@ -85,7 +85,18 @@ class AgentAnswer:
         return out
 
 
-def ask(question: str, thread_id: str = "default") -> AgentAnswer:
+def ask(question: str, thread_id: str = "default", role: str | None = None) -> AgentAnswer:
+    """`role` : filtre d'accès appliqué par tous les outils de recherche (None = aucun filtre)."""
+    from agent.tools import CURRENT_ROLE
+
+    token = CURRENT_ROLE.set(role)
+    try:
+        return _ask(question, thread_id)
+    finally:
+        CURRENT_ROLE.reset(token)
+
+
+def _ask(question: str, thread_id: str) -> AgentAnswer:
     agent = build_agent()
     before = _message_count(agent, thread_id)
     result = agent.invoke(

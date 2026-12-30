@@ -59,19 +59,24 @@ def reset_tables() -> None:
     get_clip_store.cache_clear()
 
 
-def list_documents() -> list[dict]:
-    """Documents indexés, avec le nombre de passages par type."""
+def list_documents(levels: list[str] | None = None) -> list[dict]:
+    """Documents indexés, avec le nombre de passages par type.
+    `levels` : niveaux d'accès autorisés (None = tous les documents)."""
     sql = text(f"""
         SELECT metadata_->>'doc_id' AS doc_id, metadata_->>'source' AS source,
-               metadata_->>'title' AS title,
+               metadata_->>'title' AS title, metadata_->>'family' AS family,
+               metadata_->>'access_level' AS access_level,
                COUNT(*) FILTER (WHERE metadata_->>'type' = 'text')  AS n_text,
                COUNT(*) FILTER (WHERE metadata_->>'type' = 'table') AS n_table,
                COUNT(*) FILTER (WHERE metadata_->>'type' = 'image') AS n_image
         FROM data_{settings.text_table}
-        GROUP BY 1, 2, 3 ORDER BY 2
+        GROUP BY 1, 2, 3, 4, 5 ORDER BY 4, 2
     """)
     try:
         with get_engine().connect() as conn:
-            return [dict(r._mapping) for r in conn.execute(sql)]
+            docs = [dict(r._mapping) for r in conn.execute(sql)]
     except Exception:
         return []  # table pas encore créée
+    if levels is not None:
+        docs = [d for d in docs if (d["access_level"] or "operateur") in levels]
+    return docs
