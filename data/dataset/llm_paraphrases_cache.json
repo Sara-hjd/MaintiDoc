@@ -242,5 +242,705 @@
  "PR-CMP-02:step:72": [
   "As-tu fait le ménage à l'intérieur du boîtier avec un lingette propre sans souffler dans l'admission de l'AERIS CV-37 ?",
   "Tu as nettoyé l'intérieur du boîtier avec un chiffon propre sans souffler vers l'admission de l'AERIS CV-37 ?"
+ ],
+ "DEP-CMP:code:31": [
+  "Y a-t-il une fuite d’huile dans le circuit du compresseur ?",
+  "Le flotteur d’huile a-t-il déclenché un signal ?"
+ ],
+ "PM-CMP:plan:36": [
+  "Le préfiltre du capot est-il sale ou encrassé ?",
+  "Tu peux nettoyer le filtre d’entrée du capot, c’est prévu toutes les 500 heures."
+ ],
+ "PM-CMP:plan:37": [
+  "Le refroidisseur est-il propre et sans débris ?",
+  "Tu dois vérifier visuellement l’échangeur de chaleur, tous les 500 h."
+ ],
+ "PM-CMP:plan:40": [
+  "Le refroidisseur huile/air est-il bouché ou encrassé ?",
+  "Tu dois le nettoyer tous les 2 000 h, c’est pas un truc à négliger."
+ ],
+ "PM-CMP:plan:41": [
+  "Le compresseur est-il prêt pour la vidange d’huile ?",
+  "Tu dois vider 18 litres d’huile, c’est prévu tous les 4 000 h."
+ ],
+ "PM-CMP:plan:46": [
+  "Les roulements du moteur principal sont-ils bruyants ou chauds ?",
+  "Tu dois inspecter les paliers du moteur tous les 8 000 h."
+ ],
+ "PM-CMP:plan:47": [
+  "Les flexibles d’huile ont-ils des fuites ou des signes de fatigue ?",
+  "Tu dois changer les tuyaux d’huile tous les 8 000 h, c’est obligatoire."
+ ],
+ "NOM-CMP:part:56": [
+  "La sonde de température PT100 fonctionne-t-elle correctement ?",
+  "Si la sonde ne donne pas de lecture, c’est la remplacement à prévoir."
+ ],
+ "NOM-CMP:part:57": [
+  "Le moteur de ventilateur est-il en bon état ?",
+  "Si le ventilateur ne tourne plus, c’est un remplacement à faire."
+ ],
+ "PR-CMP-01:step:63": [
+  "Y a-t-il une étiquette de consignation sur l’équipement ?",
+  "Tu dois apposer l’étiquette nominative, c’est une consigne de sécurité."
+ ],
+ "PR-CMP-01:step:64": [
+  "La vanne d’isolement côté air est-elle fermée ?",
+  "Tu dois bloquer la vanne côté réseau d’air, c’est une étape obligatoire."
+ ],
+ "PR-CMP-02:step:73": [
+  "La cartouche de filtre est-elle bien installée et hermétique ?",
+  "Tu dois refermer le couvercle et vérifier que rien ne fuit."
+ ],
+ "PR-CMP-02:step:74": [
+  "L’alarme A02 est-elle désactivée et réinitialisée ?",
+  "Tu dois réarmer l’alarme avec la touche RESET après vérification."
+ ],
+ "PR-CMP-02:step:75": [
+  "Tu as bien vidé l’huile et changé le filtre ?",
+  "Tu dois suivre la procédure PR-CMP-03 pour la vidange et le remplacement."
+ ],
+ "PR-CMP-03:procedure:76": [
+  "Le compresseur a-t-il été lancé 5 minutes pour fluidifier l’huile ?",
+  "Tu dois faire tourner le compresseur 5 min avant de consigner selon PR-CMP-01."
+ ],
+ "PR-CMP-03:step:78": [
+  "Sur le compresseur AERIS CV-37, tu vérifies que la pression est bien ramenée à zéro et que l’huile n’est pas trop chaude, ça va ?",
+  "Est-ce que le compresseur AERIS CV-37 est à vide en pression et que l’huile reste sous 60°C, comme prévu ?"
+ ],
+ "PR-CMP-03:step:79": [
+  "Sur le réservoir du compresseur AERIS CV-37, tu ouvres le bouchon de remplissage et la vanne de purge, ça marche ?",
+  "Tu débloques le bouchon de remplissage et la vanne de vidange du séparateur, c’est bon pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-03:step:80": [
+  "Tu récupères bien l’huile usée dans le bac prévu, pour le compresseur AERIS CV-37 ?",
+  "Tu veux vider l’huile ancienne dans le bac de recyclage, c’est prévu sur le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-03:step:81": [
+  "Sur le compresseur AERIS CV-37, tu dévisses le filtre à huile avec la clé spéciale, c’est correct ?",
+  "Tu t’occupes de changer le filtre à huile du compresseur AERIS CV-37 avec la clé à filtre, ça va ?"
+ ],
+ "PR-CMP-03:step:82": [
+  "Tu as bien huilé le joint du nouveau filtre AE-FH-3700 et tu l’as serré à la main puis 3/4 de tour, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Le joint du filtre neuf est-il bien lubrifié et serré à la main + 3/4 de tour, comme sur le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-03:step:83": [
+  "Tu refermes la vanne de vidange et tu remplis le réservoir avec 18 litres d’huile AERILUB S-46 jusqu’au milieu du voyant, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu remplit l’huile jusqu’à la moitié du voyant sur le compresseur AERIS CV-37, c’est correct ?"
+ ],
+ "PR-CMP-03:step:84": [
+  "Tu déconsignes le compresseur AERIS CV-37, tu le fais tourner 10 minutes, puis tu vérifies qu’il n’y a pas de fuite et que le niveau est bon, ça va ?",
+  "Après avoir relâché la sécurité, tu tournes 10 min le compresseur AERIS CV-37 et tu checkes l’absence de fuite et le bon niveau, c’est bon ?"
+ ],
+ "PR-CMP-04:procedure:85": [
+  "Tu fais la procédure PR-CMP-04 pour changer l’élément séparateur, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu respectes la procédure PR-CMP-04 pour remplacer l’élément séparateur du compresseur AERIS CV-37, c’est correct ?"
+ ],
+ "PR-CMP-04:step:86": [
+  "Tu consignes le compresseur AERIS CV-37 selon PR-CMP-01 et tu vérifies que la pression est bien à zéro, c’est bon ?",
+  "Après avoir mis en sécurité, tu vérifies que le compresseur AERIS CV-37 est à pression nulle, ça va ?"
+ ],
+ "PR-CMP-04:step:87": [
+  "Tu déposes la tuyauterie de retour d’huile du séparateur du compresseur AERIS CV-37, c’est correct ?",
+  "Tu déconnectes la tuyauterie de retour d’huile, c’est prévu pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:88": [
+  "Tu dévisses les 8 vis du couvercle du réservoir séparateur du compresseur AERIS CV-37, c’est bon ?",
+  "Tu t’occupes de retirer les 8 vis du couvercle du réservoir séparateur, c’est prévu pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:89": [
+  "Tu enlèves l’élément séparateur usagé et les joints, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu retires l’élément séparateur et les joints, c’est correct sur le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:90": [
+  "Tu installes l’élément neuf AE-SEP-3700 avec les joints fournis, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu montes l’élément séparateur neuf avec les joints, c’est prévu pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:91": [
+  "Tu serres les vis du couvercle en croix au couple de 45 N·m, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu t’occupes de serrer les vis en croix à 45 N·m, c’est correct pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:92": [
+  "Tu remontes la tuyauterie de retour d’huile, c’est bon pour le compresseur AERIS CV-37 ?",
+  "Tu reconnectes la tuyauterie de retour d’huile, c’est prévu pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-04:step:93": [
+  "Tu déconsignes le compresseur AERIS CV-37 et tu vérifies qu’il n’y a pas de fuite sous pression, c’est bon ?",
+  "Après avoir relâché la sécurité, tu checkes l’étanchéité sous charge, c’est correct pour le compresseur AERIS CV-37 ?"
+ ],
+ "PR-CMP-05:procedure:94": [
+  "Quand le voyant rouge FAULT est resté allumé, comment on le remet à zéro pour relancer le compresseur ?",
+  "Après qu’il soit tombé en panne, comment on redémarre le compresseur AERIS sans risque ?"
+ ],
+ "PR-CMP-05:step:95": [
+  "Quel code d’erreur a sorti l’écran quand le compresseur s’est bloqué ?",
+  "Quel message de panne est apparu sur le display du CV-37 ?"
+ ],
+ "PR-CMP-05:step:96": [
+  "Dans le manuel de dépannage, qu’est-ce qui correspond à ce code d’erreur que j’ai vu ?",
+  "Quelle cause peut expliquer ce défaut que le CV-37 affiche ?"
+ ],
+ "PR-CMP-05:step:97": [
+  "Avant de reprendre le compresseur, faut-il régler la cause du problème ou c’est bon ?",
+  "Quand on voit un défaut, faut-il qu’on le corrige avant de réarmer le CV-37 ?"
+ ],
+ "PR-CMP-05:step:98": [
+  "Pour éteindre le voyant rouge, faut-il appuyer longtemps sur RESET ?",
+  "Comment on fait pour que le voyant FAULT s’éteigne après une panne ?"
+ ],
+ "PR-CMP-05:step:99": [
+  "Après avoir redémarré, si le défaut revient, faut-il le laisser tourner ou on s’arrête ?",
+  "Si le même problème revient, est-ce qu’on peut encore réarmer ou faut-il s’arrêter ?"
+ ],
+ "PR-CMP-06:procedure:101": [
+  "Pour nettoyer le refroidisseur, faut-il attendre qu’il soit froid ou on peut le faire chaud ?",
+  "Quand il faut attendre que le compresseur se refroidisse, c’est pour quoi ?"
+ ],
+ "PR-CMP-06:step:103": [
+  "Pour nettoyer l’intérieur du refroidisseur, faut-il souffler dans le sens de l’air ?",
+  "Comment on souffle pour nettoyer le refroidisseur, vers l’extérieur ?"
+ ],
+ "PR-CMP-06:step:104": [
+  "Pour un encrassement gras, faut-il utiliser un produit nettoyant doux ?",
+  "Quand il y a de la graisse sur les ailettes, comment on nettoie sans abîmer ?"
+ ],
+ "PR-CMP-06:step:105": [
+  "Est-ce qu’on doit vérifier que les ailettes ne sont pas tordues ou écrasées ?",
+  "Les ailettes doivent rester droites après le nettoyage ?"
+ ],
+ "PR-CMP-06:step:106": [
+  "Après avoir nettoyé, faut-il remonter le panneau avant de relancer le compresseur ?",
+  "Quand on a fini de nettoyer, est-ce qu’on remet le couvercle pour relancer ?"
+ ],
+ "PR-CMP-07:procedure:108": [
+  "Pour vérifier la soupape de sécurité, faut-il la tirer quand le compresseur est en fonctionnement ?",
+  "Comment on test la soupape de sécurité quand le compresseur est sous pression ?"
+ ],
+ "PR-CMP-07:step:109": [
+  "Pour tester la soupape, faut-il tirer l’anneau pendant 2 secondes ?",
+  "Quand on veut vérifier la soupape, on la tire combien de temps ?"
+ ],
+ "PR-CMP-07:step:110": [
+  "Sur le compresseur AERIS CV-37, tu checks que l’échappement s’ouvre bien et qu’il se referme sans fuite ?",
+  "Est-ce que l’échappement du compresseur AERIS CV-37 s’ouvre à la bonne pression et se ferme hermétique ?"
+ ],
+ "PR-CMP-07:step:111": [
+  "Sur le CV-37, on ne touche jamais à la soupape, c’est bon ?",
+  "Le CV-37 a une soupape plombée, on ne la démonte pas ni on ne la régule, c’est ça ?"
+ ],
+ "PR-CMP-07:step:112": [
+  "Si y a une fuite de la soupape sur le CV-37, on la remplace en urgence ?",
+  "Quand la soupape du compresseur AERIS CV-37 fuit, faut-il la mettre en consignation et la changer ?"
+ ],
+ "PR-CMP-08:procedure:113": [
+  "Sur le CV-37, tu vérifies les connexions électriques à chaque 4 000 heures, c’est bien noté ?",
+  "Tu contrôles les câbles électriques du compresseur AERIS CV-37 pour le PR-CMP-08, c’est à chaque 4 000 h ?"
+ ],
+ "PR-CMP-08:step:114": [
+  "Avant de consigner le CV-37, tu fais une thermographie de l’armoire, c’est obligatoire ?",
+  "Sur le CV-37, on prend une photo thermique de l’armoire avant de couper l’électricité, c’est ça ?"
+ ],
+ "PR-CMP-08:step:115": [
+  "Pour consigner le CV-37, faut-il avoir une habilitation BR ou B2V, c’est confirmé ?",
+  "Le CV-37 demande une consignation électrique avec habilitation BR ou B2V, c’est bien compris ?"
+ ],
+ "PR-CMP-08:step:116": [
+  "Sur le CV-37, tu sers les bornes du contacteur étoile-triangle à 2,5 N·m, c’est bien noté ?",
+  "Tu vérifies le couple des bornes du contacteur étoile-triangle du CV-37, c’est à 2,5 N·m ?"
+ ],
+ "PR-CMP-08:step:117": [
+  "Tu déconsignes le CV-37 et tu notes les résultats dans le carnet, c’est la procédure ?",
+  "Après le contrôle, tu déconsignes et tu écris les résultats dans le carnet du CV-37, c’est ça ?"
+ ],
+ "PR-CMP-08:step:118": [
+  "Ce bulletin est pour les CV-37 avec firmware 2.1 ou plus, c’est bien ?",
+  "Le CV-37 avec firmware 2.1 ou supérieur est concerné par ce document, c’est ça ?"
+ ],
+ "BS-CMP-2025-03:bulletin:119": [
+  "Sur le CV-37 à partir du firmware 2.1, l’alerte A01 passe de 100 à 98 °C, c’est confirmé ?",
+  "Le seuil de la température d’huile sur le CV-37 a baissé à 98 °C avec le firmware 2.1, c’est ça ?"
+ ],
+ "BS-CMP-2025-03:bulletin:120": [
+  "Sur le CV-37, l’arrêt E02 reste à 110 °C même avec le firmware 2.1, c’est bien ?",
+  "Le CV-37, même avec firmware 2.1, l’arrêt thermique E02 est toujours à 110 °C, c’est exact ?"
+ ],
+ "BS-CMP-2025-03:bulletin:121": [
+  "Avec le firmware 2.1, on peut voir les 50 derniers défauts dans le menu Service, c’est ça ?",
+  "Le CV-37 avec firmware 2.1 a un historique des erreurs accessible via le menu Service, c’est bon ?"
+ ],
+ "BS-CMP-2025-03:bulletin:122": [
+  "Pour voir la version du CV-37, on va dans Info > Version ou on regarde l’étiquette arrière, c’est ça ?",
+  "La version du CV-37 est accessible via le menu Info ou sur l’étiquette de la face arrière, c’est confirmé ?"
+ ],
+ "BS-CMP-2025-03:bulletin:123": [
+  "Le compresseur CMP-102 est livré avec firmware 2.1, et le CMP-101 doit être mis à jour, c’est bien ?",
+  "Le CMP-102 a le firmware 2.1, et le CMP-101 doit être mis à jour à la prochaine visite 4 000 h, c’est ça ?"
+ ],
+ "MAN-PMP:spec:125": [
+  "Quel genre de pompe c’est, celle-là, avec l’aspiration de face ?",
+  "C’est une pompe à eau, horizontale, avec le coude d’aspiration au milieu ?"
+ ],
+ "MAN-PMP:spec:126": [
+  "Quelle quantité d’eau peut-elle pomper en une heure, à plein régime ?",
+  "À combien de mètres cubes par heure elle est conçue pour fonctionner ?"
+ ],
+ "MAN-PMP:spec:127": [
+  "Quelle hauteur d’eau elle peut monter avec le débit normal ?",
+  "Combien de mètres de pression elle peut générer en mode standard ?"
+ ],
+ "MAN-PMP:spec:128": [
+  "Quelle est la puissance du moteur, en kilowatts, et en tension ?",
+  "Le moteur marche sur 3 phases, 400 volts, et 11 kilowatts, c’est ça ?"
+ ],
+ "MAN-PMP:spec:129": [
+  "À quelle vitesse tourne la pompe, quand le variateur est en mode fixe ?",
+  "La vitesse nominale, c’est 2900 tours par minute, avec le variateur monté ?"
+ ],
+ "MAN-PMP:spec:130": [
+  "Quelle pression minimale au niveau du réservoir est nécessaire pour qu’elle puisse fonctionner à pleine capacité ?",
+  "Combien de mètres de débit libre faut-il pour qu’elle ne se bloque pas à 80 m³/h ?"
+ ],
+ "MAN-PMP:spec:131": [
+  "Quel est le diamètre de la roue, en centimètres, pour cette pompe ?",
+  "La roue mesure 200 mm, c’est bien ça ?"
+ ],
+ "MAN-PMP:spec:132": [
+  "Quel type de joint est utilisé pour sceller l’arbre, côté pompe ?",
+  "C’est un joint mécanique en carbure de silicium, côté axe, hein ?"
+ ],
+ "MAN-PMP:spec:133": [
+  "Quels roulements y a-t-il côté accouplement et côté pompe ?",
+  "Les roulements 6308-2Z et 6307-2Z, c’est bien la configuration ?"
+ ],
+ "MAN-PMP:spec:134": [
+  "Quelle graisse utilise-t-on pour lubrifier les roulements, et à quelle fréquence faut-il les regraissage ?",
+  "On graisse avec du lithium NLGI 2, tous les 3000 heures, c’est ça ?"
+ ],
+ "MAN-PMP:spec:135": [
+  "Quelle température maximale le fluide peut-il supporter sans endommager la pompe ?",
+  "La température ne doit pas dépasser 90 degrés, c’est bien ça ?"
+ ],
+ "MAN-PMP:spec:136": [
+  "Quelle pression maximale la pompe peut-elle supporter en service continu ?",
+  "La pression max, c’est 16 bar, sans dépasser ?"
+ ],
+ "MAN-PMP:led:137": [
+  "Quand le voyant vert POWER est allumé, c’est que le coffret d’alimentation est sous tension, c’est ça ?",
+  "Le voyant vert POWER, c’est la tension appliquée au variateur, hein ?"
+ ],
+ "MAN-PMP:led:138": [
+  "Quand le voyant vert RUN est allumé, c’est que la pompe tourne à la vitesse demandée ?",
+  "Le voyant RUN fixe, c’est qu’elle tourne à la vitesse programmée ?"
+ ],
+ "MAN-PMP:led:139": [
+  "Quand le voyant vert RUN clignote, c’est qu’elle est en phase de démarrage ou d’arrêt ?",
+  "Le clignotement du RUN, c’est qu’elle est en train de s’ajuster à la vitesse ?"
+ ],
+ "MAN-PMP:led:140": [
+  "Quand le voyant orange ALARM est allumé, c’est qu’il y a un avertissement actif, mais elle continue de tourner ?",
+  "Le voyant orange, c’est qu’il y a un code d’alerte, mais la pompe ne s’arrête pas ?"
+ ],
+ "MAN-PMP:led:141": [
+  "Qu’est-ce qui se passe quand le voyant orange clignote sur la pompe ?",
+  "Y a-t-il une tentative de redémarrage automatique après une marche à sec ?"
+ ],
+ "MAN-PMP:led:142": [
+  "Pourquoi le voyant rouge fixe est-il allumé sur la pompe ?",
+  "La pompe est-elle bloquée pour une raison technique ?"
+ ],
+ "MAN-PMP:led:143": [
+  "Quand le voyant rouge clignote, c’est quoi qui marche mal sur la pompe ?",
+  "Il faut appeler un électricien si le voyant rouge clignote, c’est ça ?"
+ ],
+ "DEP-PMP:code:144": [
+  "Quand le compteur monte à 3000 heures, qu’est-ce qu’on doit faire pour la pompe ?",
+  "Est-ce qu’on doit graisser les roulements quand le message W01 apparaît ?"
+ ],
+ "DEP-PMP:code:145": [
+  "Si les vibrations sont trop fortes, comment je les mesure sur la pompe ?",
+  "Quand le vibromètre indique plus de 4,5 mm/s, qu’est-ce qu’on fait ?"
+ ],
+ "DEP-PMP:code:146": [
+  "La température des paliers dépasse 80°C, c’est une alerte ou une panne ?",
+  "Quand le capteur de température dit qu’il fait trop chaud, qu’est-ce qu’on vérifie ?"
+ ],
+ "DEP-PMP:code:147": [
+  "Si le débit chute en dessous de 30 % pendant 10 min, c’est quoi qui bloque la pompe ?",
+  "Quand le débit est trop faible, faut-il vérifier les vannes ou la crépine ?"
+ ],
+ "DEP-PMP:code:148": [
+  "La pompe consomme trop de courant, c’est un signe de mauvais fonctionnement ?",
+  "Si l’intensité dépasse 23 A, est-ce qu’on doit bloquer la pompe ?"
+ ],
+ "DEP-PMP:code:149": [
+  "Le moteur chauffe trop, qu’est-ce qu’on doit faire avant de le relancer ?",
+  "Si la sonde PTC déclenche, faut-il laisser refroidir la pompe ?"
+ ],
+ "DEP-PMP:code:150": [
+  "Si les vibrations dépassent 7,1 mm/s, faut-il arrêter la pompe ?",
+  "Le voyant rouge clignote quand les vibrations sont trop fortes, c’est ça ?"
+ ],
+ "DEP-PMP:code:151": [
+  "La pression d’aspiration tombe en dessous de 0,3 bar, c’est grave ?",
+  "Si la pompe n’aspire pas assez, est-ce qu’on nettoie la crépine ?"
+ ],
+ "DEP-PMP:code:152": [
+  "Y a-t-il une fuite à la garniture ?",
+  "Si le détecteur de fuite se déclenche, faut-il isoler la pompe ?"
+ ],
+ "DEP-PMP:code:153": [
+  "Le variateur est en panne, est-ce qu’on peut le remettre sous tension ?",
+  "Si le variateur ne marche plus, faut-il attendre 5 minutes avant de le réarmer ?"
+ ],
+ "DEP-PMP:code:154": [
+  "Le capteur de pression donne une lecture bizarre, c’est un problème de connexion ?",
+  "Si le capteur ne signale plus correctement, faut-il le remplacer ?"
+ ],
+ "DEP-PMP:code:155": [
+  "Est-ce que la garniture mécanique est à vérifier chaque semaine ?",
+  "Il faut inspecter la garniture chaque semaine, c’est bien ça ?"
+ ],
+ "PM-PMP:plan:157": [
+  "Qu’est-ce qu’il y a de louche sur la pompe ? (cavitation, roulements…)",
+  "Y a-t-il des sons étranges ou des grippages dans la pompe ?"
+ ],
+ "PM-PMP:plan:158": [
+  "Quelle pression et quel débit enregistre la pompe ?",
+  "Tu peux me donner les chiffres de pression et de débit de la pompe ?"
+ ],
+ "PM-PMP:plan:159": [
+  "Les paliers de la pompe vibrent pas trop ?",
+  "Y a-t-il une vibration anormale aux supports de la pompe ?"
+ ],
+ "PM-PMP:plan:160": [
+  "Les paliers chauffent plus qu’ils ne devraient ?",
+  "La température des paliers de la pompe est-elle normale ?"
+ ],
+ "PM-PMP:plan:161": [
+  "Tu as graissé les roulements de la pompe ?",
+  "On a bien mis de la graisse sur les roulements ?"
+ ],
+ "PM-PMP:plan:162": [
+  "L’accouplement est-il bien aligné avec la pompe ?",
+  "Tu peux vérifier que l’alignement entre la pompe et l’arbre est bon ?"
+ ],
+ "PM-PMP:plan:163": [
+  "Les amortisseurs de l’accouplement ne sont pas usés ?",
+  "Les joints élastiques de l’accouplement tiennent encore ?"
+ ],
+ "PM-PMP:plan:164": [
+  "La crépine d’aspiration est-elle propre ?",
+  "Tu vois de la saleté ou des déchets dans la crépine de la pompe ?"
+ ],
+ "PM-PMP:plan:165": [
+  "Les roulements 6308-2Z et 6307-2Z sont encore en état ?",
+  "Tu as changé les roulements de la pompe ?"
+ ],
+ "PM-PMP:plan:166": [
+  "La garniture mécanique n’a pas fuité ?",
+  "Tu as remplacé la garniture de la pompe ?"
+ ],
+ "PM-PMP:plan:167": [
+  "Les bagues d’usure ne sont pas usées ?",
+  "La roue et les bagues de la pompe sont-elles encore en bon état ?"
+ ],
+ "PM-PMP:plan:168": [
+  "Le clapet anti-retour marche bien ?",
+  "Tu as testé le clapet de la pompe ?"
+ ],
+ "PM-PMP:plan:169": [
+  "Les vis du socle sont bien serrées ?",
+  "Tu as vérifié le serrage des fixations du socle ?"
+ ],
+ "NOM-PMP:part:170": [
+  "La garniture mécanique SiC/carbone est-elle en place ?",
+  "Tu as changé la garniture de 35 mm sur la pompe ?"
+ ],
+ "NOM-PMP:part:171": [
+  "Le roulement 6308-2Z côté accouplement est-il encore bon ?",
+  "Tu as remplacé le roulement 6308-2Z de l’accouplement ?"
+ ],
+ "NOM-PMP:part:172": [
+  "Le roulement 6307-2Z côté pompe est-il toujours en bon état ?",
+  "Tu as changé le roulement 6307-2Z de la pompe ?"
+ ],
+ "NOM-PMP:part:173": [
+  "Tu as déjà changé la graisse lithium NLGI 2 dans la pompe ?",
+  "On a remplacé la cartouche de graisse à la dernière ouverture ?"
+ ],
+ "NOM-PMP:part:174": [
+  "Le jeu d'éléments élastiques d'accouplement est encore en bon état ?",
+  "Tu as déjà remplacé les joints d’accouplement sur cette pompe ?"
+ ],
+ "NOM-PMP:part:175": [
+  "On a changé le joint du corps de pompe à la dernière intervention ?",
+  "Tu as démonté la pompe et changé le joint ?"
+ ],
+ "NOM-PMP:part:176": [
+  "Le capteur de pression à 25 bar a déjà donné des signaux anormaux ?",
+  "Tu as eu besoin de remplacer le capteur de pression avant ?"
+ ],
+ "NOM-PMP:part:177": [
+  "La roue de 200 mm fonte est encore en bon état ?",
+  "Tu as déjà changé la roue à fonte sur cette pompe ?"
+ ],
+ "PR-PMP-01:procedure:179": [
+  "Tu as mis la pompe en sécurité électrique et hydraulique ?",
+  "On a bien consigné la pompe pour travaux ?"
+ ],
+ "PR-PMP-01:step:180": [
+  "Tu as appuyé sur STOP dans le coffret de contrôle ?",
+  "Tu as bien arrêté la pompe depuis le coffret ?"
+ ],
+ "PR-PMP-01:step:181": [
+  "Tu as laissé le variateur se décharger pendant 5 minutes ?",
+  "On a attendu la décharge des condensateurs avant de travailler ?"
+ ],
+ "PR-PMP-01:step:182": [
+  "Les vannes d’aspiration et de refoulement sont bien fermées et cadenassées ?",
+  "Tu as verrouillé les vannes avant de travailler ?"
+ ],
+ "PR-PMP-01:step:183": [
+  "Tu as vidé le corps de pompe par le bouchon de purge ?",
+  "On a récupéré le liquide après vidange ?"
+ ],
+ "PR-PMP-01:step:184": [
+  "Le manomètre de refoulement affiche bien 0 pression ?",
+  "Tu as vérifié que la pression est à zéro avant d’ouvrir ?"
+ ],
+ "PR-PMP-01:step:185": [
+  "Tu as posé l’étiquette nominative sur le coffret ?",
+  "On a bien marqué la pompe comme consignée ?"
+ ],
+ "PR-PMP-01:step:186": [
+  "Tu as rempli la pompe et la conduite d’aspiration avant de démarrer ?",
+  "On a bien amorcé la pompe avant de lancer ?"
+ ],
+ "PR-PMP-02:procedure:187": [
+  "La vanne de refoulement est bien fermée avant d’actionner ?",
+  "Tu as vérifié que la vanne de refoulement est close ?"
+ ],
+ "PR-PMP-02:step:188": [
+  "Tu as ouvert la vanne d’aspiration à fond ?",
+  "On a bien ouvert la vanne d’aspiration pour l’amorçage ?"
+ ],
+ "PR-PMP-02:step:190": [
+  "Sur la pompe Hydra PC-80, où est la vis pour évacuer l’air en haut du corps ?",
+  "Y a-t-il une vis de vidange d’air au sommet du bloc de la pompe ?"
+ ],
+ "PR-PMP-02:step:191": [
+  "Quand on laisse sortir l’air, faut-il attendre que le liquide coule sans bulles ?",
+  "On continue à laisser l’air sortir jusqu’à ce que le fluide coule proprement, sans bulles ?"
+ ],
+ "PR-PMP-02:step:192": [
+  "Une fois l’air évacué, faut-il resserrer la vis de purge ?",
+  "On referme la vis de purge après avoir vidé l’air ?"
+ ],
+ "PR-PMP-02:step:193": [
+  "Après avoir ouvert la purge, on lance la pompe et on ouvre la vanne de refoulement lentement ?",
+  "Lorsqu’on démarre la pompe, on doit ouvrir la vanne de sortie progressivement ?"
+ ],
+ "PR-PMP-02:step:194": [
+  "Est-ce qu’on peut même juste un instant démarrer la pompe sans fluide ?",
+  "La pompe ne doit jamais tourner sans liquide, même une seconde ?"
+ ],
+ "PR-PMP-03:procedure:195": [
+  "Pour le regraissage, faut-il suivre la procédure PR-PMP-03 sur les paliers ?",
+  "On applique le regraissage des roulements selon la fiche PR-PMP-03 ?"
+ ],
+ "PR-PMP-03:step:196": [
+  "Pour graisser les paliers, est-ce qu’on doit laisser la pompe en marche et rester à l’écart des pièces tournantes ?",
+  "On peut graisser les paliers en faisant tourner la pompe, mais sans toucher les pièces en mouvement ?"
+ ],
+ "PR-PMP-03:step:197": [
+  "Combien de coups de pompe faut-il pour graisser chaque palier ?",
+  "Pour chaque roulement, combien de fois faut-il appuyer sur le graisseur ?"
+ ],
+ "PR-PMP-03:step:198": [
+  "On ne doit pas en mettre trop, car ça fait chauffer la pompe ?",
+  "Un excès de graisse peut provoquer une surchauffe, faut-il en tenir compte ?"
+ ],
+ "PR-PMP-03:step:199": [
+  "Après le regraissage, il faut surveiller la température des paliers pendant une heure ?",
+  "On doit mesurer la chaleur des paliers pendant une heure après avoir graissé ?"
+ ],
+ "PR-PMP-03:step:200": [
+  "Est-ce que je dois cocher W01 dans le menu Maintenance après le regraissage ?",
+  "La fiche W01 doit être validée dans le logiciel Maintenance après avoir graissé ?"
+ ],
+ "PR-PMP-03:step:201": [
+  "Quand faut-il remplacer la garniture mécanique, selon la procédure PR-PMP-04 ?",
+  "La garniture doit être changée si on a un défaut P06 ou après 16 000 heures ?"
+ ],
+ "PR-PMP-04:procedure:202": [
+  "Après un remplacement de garniture, faut-il enregistrer la pompe avec PR-PMP-01 ?",
+  "La pompe doit être consignée selon la procédure PR-PMP-01 après changement de garniture ?"
+ ],
+ "PR-PMP-04:step:203": [
+  "Pour changer la garniture, on doit enlever le protecteur d’accouplement et débrancher le moteur ?",
+  "Pour accéder à la garniture, faut-il retirer le couplage et couper le moteur ?"
+ ],
+ "PR-PMP-04:step:204": [
+  "Pour changer la garniture, on démonte l’ensemble support-palier et la roue, tout en laissant le corps sur la tuyauterie ?",
+  "On enlève le support et la roue, mais le bloc de pompe reste fixé sur les tuyaux ?"
+ ],
+ "PR-PMP-04:step:206": [
+  "Quel est le tournevis ou l’outil pour desserrer l’écrou de roue sur cette pompe, côté gauche ?",
+  "Tu peux me dire comment débloquer cet écrou de roue qui tourne dans le sens inverse, sur la pompe ?"
+ ],
+ "PR-PMP-04:step:207": [
+  "Tu as déjà retiré la garniture usée ? Et tu peux me dire où tu nettoies le trou pour la nouvelle ?",
+  "Qu’est-ce qu’il faut nettoyer dans l’allogement avant de mettre la garniture ?"
+ ],
+ "PR-PMP-04:step:208": [
+  "Tu as déjà mis la garniture neuve HY-GM-35 sans toucher les surfaces frottement ?",
+  "Quelle précaution dois-tu prendre pour monter cette garniture sans abîmer les faces de frottement ?"
+ ],
+ "PR-PMP-04:step:209": [
+  "Tu as serré l’écrou de roue à 60 N·m ?",
+  "Quel couple dois-tu appliquer pour remettre en place l’écrou de roue ?"
+ ],
+ "PR-PMP-04:step:210": [
+  "Tu as remonté l’ensemble avec le joint HY-JT-80, et tu as serré en croix à 85 N·m ?",
+  "Comment tu as procédé pour monter le joint et serrer les vis en croix à la bonne valeur ?"
+ ],
+ "PR-PMP-04:step:211": [
+  "Tu as vérifié l’alignement de l’accouplement selon la procédure PR-PMP-05 ?",
+  "Quel est le protocole pour aligner l’accouplement sur cette pompe ?"
+ ],
+ "PR-PMP-04:step:212": [
+  "Tu as lancé le moteur après avoir vérifié qu’il n’y a pas de fuite ?",
+  "Tu as fait le test de fuite après l’amorçage, pendant 30 minutes ?"
+ ],
+ "PR-PMP-05:procedure:213": [
+  "Comment tu alignes l’arbre moteur et l’arbre de pompe selon PR-PMP-05 ?",
+  "Tu as utilisé l’outil ou la méthode de PR-PMP-05 pour aligner les arbres ?"
+ ],
+ "PR-PMP-05:step:214": [
+  "Tu as consigné la pompe selon la procédure PR-PMP-01 ?",
+  "Quelle procédure de consignation dois-tu suivre pour cette pompe ?"
+ ],
+ "PR-PMP-05:step:215": [
+  "Tu as retiré le protecteur de l’accouplement ?",
+  "Quel est l’outil ou la méthode pour enlever ce protecteur de joint sur la pompe ?"
+ ],
+ "PR-PMP-05:step:216": [
+  "Tu as monté l’aligneur laser sur les deux arbres ?",
+  "Comment tu as fixé l’aligneur laser pour mesurer les décalages ?"
+ ],
+ "PR-PMP-05:step:217": [
+  "Tu as mesuré les écarts angulaires et radiaux, et tu as vérifié les tolérances ?",
+  "Quelles sont les valeurs maxima acceptées pour les écarts radiaux et angulaires ?"
+ ],
+ "PR-PMP-05:step:218": [
+  "Tu as vérifié que les écarts radiaux sont sous 0,05 mm et angulaires sous 0,05 mm par mètre ?",
+  "Les défauts de positionnement sont-ils dans les limites spécifiées ?"
+ ],
+ "PR-PMP-05:step:219": [
+  "Tu as mis des cales sous le moteur ou déplacé latéralement pour corriger l’alignement ?",
+  "Comment tu as ajusté la position de l’accouplement après les mesures ?"
+ ],
+ "PR-PMP-05:step:220": [
+  "Tu as serré les vis de fixation du moteur à 50 N·m et tu as remesuré ?",
+  "Après avoir serré les vis à 50 N·m, tu as refait les mesures d’alignement ?"
+ ],
+ "PR-PMP-05:step:221": [
+  "Tu as remonté le protecteur d’accouplement avant de redémarrer la pompe ?",
+  "Tu as mis le couvercle de protection après avoir terminé les réglages ?"
+ ],
+ "PR-PMP-06:procedure:222": [
+  "Quand faut-il changer les roulements du support-palier sur la pompe HYDRA PC-80 ?",
+  "Quel moment précis on doit remplacer les roulements du palier, surtout si c’est le W03 ou après 16 000 heures ?"
+ ],
+ "PR-PMP-06:step:223": [
+  "On doit consigner la pompe et enlever le support-palier, c’est bien ça ?",
+  "Est-ce qu’on doit bloquer la pompe et démonter le palier avant de faire quoi que ce soit ?"
+ ],
+ "PR-PMP-06:step:224": [
+  "Comment on sort les roulements usés, avec quoi exactement ?",
+  "Tu utilises l’extracteur pour enlever les roulements, c’est ça ?"
+ ],
+ "PR-PMP-06:step:225": [
+  "Combien de temps faut-il chauffer les roulements neufs, et à quelle température max ?",
+  "On doit les réchauffer à 110°C max avec le chauffe-roulement, c’est bien noté ?"
+ ],
+ "PR-PMP-06:step:226": [
+  "Quel roulement on met côté accouplement et quel côté pompe, et à quelle position ?",
+  "Le 6308-2Z va sur le côté de la connexion, et le 6307-2Z sur le côté de la pompe, c’est ça ?"
+ ],
+ "PR-PMP-06:step:227": [
+  "Après qu’on a refroidi, comment on vérifie que l’arbre tourne sans problème ?",
+  "On doit faire un test de rotation libre après refroidissement, c’est noté dans la procédure ?"
+ ],
+ "PR-PMP-06:step:228": [
+  "Une fois tout remonté, on doit ajuster l’alignement et mesurer les vibrations après une heure de fonctionnement, c’est ça ?",
+  "Après avoir remonté, on vérifie les vibrations après 1 heure de marche, est-ce que c’est bien dans les spécifications ?"
+ ],
+ "PR-PMP-07:procedure:229": [
+  "On doit nettoyer la crépine d’aspiration, c’est selon la procédure PR-PMP-07 ?",
+  "Quand faut-il nettoyer la crépine, surtout si c’est le W04 ou après 8 000 heures ?"
+ ],
+ "PR-PMP-07:step:230": [
+  "Pour nettoyer la crépine, faut-il d’abord bloquer la pompe ?",
+  "On doit consigner la pompe avant d’ouvrir le filtre d’aspiration, c’est bien ce qu’on fait ?"
+ ],
+ "PR-PMP-07:step:231": [
+  "Comment on enlève le panier du filtre d’aspiration ?",
+  "On utilise la brosse et de l’eau claire pour nettoyer le panier, c’est ça ?"
+ ],
+ "PR-PMP-07:step:232": [
+  "Est-ce qu’on doit vérifier l’état du tamis et du joint de couvercle ?",
+  "Si le tamis est déchiré, on le remplace, c’est noté dans la procédure ?"
+ ],
+ "PR-PMP-07:step:233": [
+  "Après nettoyage, faut-il remonter la pompe et la mettre en marche, en suivant PR-PMP-02 ?",
+  "On doit réinstaller tout ça et amorcer la pompe pour la redémarrer, c’est bien ça ?"
+ ],
+ "PR-PMP-07:step:234": [
+  "Quand on a un défaut, comment on rétablit la pompe à la marche ?",
+  "Après un arrêt sur défaut, on doit rétablir la pompe, c’est noté dans PR-PMP-08 ?"
+ ],
+ "PR-PMP-08:procedure:235": [
+  "Quel code on lit sur l’écran quand la pompe s’arrête, et où on va pour le consulter ?",
+  "On note le code de défaut (P01 à P08) et on regarde le guide DEP-PMP, c’est ça ?"
+ ],
+ "PR-PMP-08:step:236": [
+  "Une fois que le code est affiché, comment on élimine la cause du problème ?",
+  "Comment on résout la cause de l’arrêt, après avoir lu le code ?"
+ ],
+ "PR-PMP-08:step:238": [
+  "Quand je presse la touche ACK sur le coffret, le voyant TRIP s’éteint ?",
+  "Si je valide avec ACK, le voyant TRIP s’éteint, c’est normal ?"
+ ],
+ "PR-PMP-08:step:239": [
+  "Après qu’on redémarre, faut-il vérifier la pression, le débit et la puissance ?",
+  "Quand on relance la pompe, on doit checker la pression, le débit et l’intensité, c’est bien ça ?"
+ ],
+ "PR-PMP-08:step:240": [
+  "Si le voyant TRIP clignote (code P07), faut-il appuyer sur ACK ?",
+  "Quand le voyant TRIP clignote comme ça, on ne doit pas le valider, c’est bon ?"
+ ],
+ "PR-PMP-08:step:241": [
+  "Si on a deux fois le même problème en 24 heures, faut-il ouvrir un ticket ?",
+  "Deux défauts identiques en 24 h, c’est le signal pour faire un ticket de maintenance ?"
+ ],
+ "BS-PMP-2025-01:bulletin:242": [
+  "Ce document s’applique-t-il aux pompes HYDRA PC-80 produites avant 2024 ?",
+  "Est-ce que les pompes HYDRA PC-80 avant 2024 sont concernées par ce bulletin ?"
+ ],
+ "BS-PMP-2025-01:bulletin:243": [
+  "Pour les pompes HYDRA PC-80 avant 2024, faut-il changer la garniture avec l’indice B ?",
+  "La garniture HY-GM-35 indice B remplace-t-elle l’ancienne pour les pompes avant 2024 ?"
+ ],
+ "BS-PMP-2025-01:bulletin:244": [
+  "Les pompes PMP-201 et PMP-202 (2022) doivent-elles avoir la garniture B à leur prochain remplacement ?",
+  "Quand on change la garniture sur les PMP-201 et PMP-202, il faut mettre l’indice B ?"
+ ],
+ "BS-PMP-2025-01:bulletin:245": [
+  "La pompe PMP-203 (2024) est-elle déjà équipée de l’indice B ?",
+  "PMP-203 fabriquée en 2024, elle a déjà la garniture indice B ?"
+ ],
+ "BS-PMP-2025-01:bulletin:246": [
+  "Avec le firmware 1.5 du coffret, le seuil d’alerte W02 est-il passé de 4,5 à 4,0 mm/s ?",
+  "Depuis la mise à jour du coffret, le seuil vibratoire W02 est-il abaissé de 0,5 mm/s ?"
  ]
 }

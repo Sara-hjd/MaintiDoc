@@ -21,6 +21,7 @@ import math
 import statistics
 import time
 from collections import defaultdict
+from pathlib import Path
 
 from sqlalchemy import text as sa_text
 
@@ -104,7 +105,7 @@ def main() -> None:
     kinds = sorted({k for d in by_kind.values() for k in d})
     lines = ["# Rapport comparatif des métriques — étape 2 (L2.5)", "",
              f"Jeu de test : **{len(test)} questions** (split par fait, aucun fait vu à l'entraînement), "
-             f"jeu `maintidoc_rerank_v{args.dataset_version}`. Embeddings : `{settings.text_embed_model}`. "
+             f"jeu `maintidoc_rerank_v{args.dataset_version}`. Embeddings : `{Path(settings.text_embed_model).name}`. "
              f"Chaque configuration réordonne les mêmes {K_CAND} candidats denses "
              f"(rappel@{K_CAND} des candidats : {result['recall@20_candidats']:.3f}, plafond commun aux trois configurations).", "",
              "| Configuration | nDCG@5 | MRR@10 | Recall@5 | Latence reranking (ms/requête) |",

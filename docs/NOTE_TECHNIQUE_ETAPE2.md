@@ -96,7 +96,11 @@ affiche un échantillon pour un contrôle manuel.
 **Négatifs difficiles** : les passages les mieux classés par bge-m3 qui ne sont pas
 positifs, 5 par question.
 
-RESULTATS_DATASET
+**Jeu obtenu (v1)** : **1 082 exemples vérifiés**, dans la fourchette de 800 à 1 500 demandée.
+- 239 faits couverts, aucun rejeté.
+- Origine : 610 questions par gabarits, 472 reformulations LLM.
+- Découpage : train 810 (177 faits), validation 71 (16 faits), test 201 (46 faits).
+- Fichiers : `data/dataset/maintidoc_rerank_v1.jsonl` et `DATASET_CARD_v1.md`.
 
 ## 5. Reranker adapté (L2.4)
 
@@ -111,9 +115,56 @@ RESULTATS_DATASET
 
 ## 6. Résultats
 
-RESULTATS_METRIQUES
+### Recherche : sans reranker / reranker initial / reranker adapté (L2.5)
 
-RESULTATS_PHOTOS
+Jeu de test : 201 questions. Chaque configuration réordonne les **mêmes** 20 candidats
+denses (rappel@20 = 0,857, plafond commun).
+
+| Configuration | nDCG@5 | MRR@10 | Recall@5 | Latence de reranking |
+|---|---|---|---|---|
+| A. Dense seul (bge-m3) | 0,513 | 0,525 | 0,589 | — |
+| B. + reranker initial (mMiniLM mMARCO) | 0,674 | 0,700 | 0,734 | 154 ms |
+| C. + reranker adapté (`reranker-maintidoc-v2`) | **0,793** | **0,812** | **0,816** | 157 ms |
+
+| nDCG@5 selon l'origine de la question | A | B | C |
+|---|---|---|---|
+| gabarits (109) | 0,665 | 0,747 | 0,924 |
+| reformulations LLM (92) | 0,333 | 0,587 | 0,638 |
+
+**Lecture critique.** Le reranker adapté gagne +0,28 de nDCG@5 sur la recherche dense
+et +0,12 sur le reranker initial. Mais ce gain vient surtout des questions par
+gabarits, dont la *forme* a été vue à l'entraînement (sur d'autres faits). Sur les
+reformulations libres, plus proches d'un vrai technicien, le gain du fine-tuning
+n'est que de +0,05 par rapport au reranker initial. Le reranking reste utile dans tous
+les cas. Pour aller plus loin, il faudrait davantage de reformulations variées dans
+l'entraînement.
+
+Versions : `reranker-maintidoc-v1` (jeu v0, gabarits seuls) et `reranker-maintidoc-v2`
+(jeu v1, perte d'entraînement 0,230, perte de validation 0,241). Sur le jeu v0, la v1
+obtenait nDCG@5 = 0,942. Ce chiffre ne doit pas être comparé directement : le jeu de
+test était différent et ne contenait que des gabarits.
+
+### Application V2 sur photos (L2.6)
+
+Critère de validation de l'étape, mesuré sur les 9 photos de test : **9/9**.
+- 8 réponses sourcées : famille d'équipement correcte, code affiché cité, au moins une
+  citation valide.
+- 1 demande de clarification, pour la photo ambiguë.
+
+Détail des réponses : [EXEMPLES_V2.md](EXEMPLES_V2.md).
+
+Une première série n'obtenait que **1/9**. Deux défauts réels l'expliquaient, et ils ont
+été corrigés :
+1. **Recherche dense seule** : elle ne retrouvait pas le passage du guide de dépannage
+   qui détaille le code. Le modèle a alors inventé une signification pour E02.
+   Correction : une **recherche lexicale exacte** du code affiché (« Code E02 — ») est
+   ajoutée à la recherche dense. C'est une recherche hybride. Le passage trouvé est
+   placé en tête, et le reranking utilise la requête du code plutôt que la question
+   générique.
+2. **Citations** : le modèle `instruct` écrivait `[S5]` dans le texte mais laissait la
+   liste `citations` vide. Correction : les citations sont reconstruites à partir des
+   marqueurs. Si aucune n'est présente, la réponse est régénérée une fois avec un
+   rappel explicite.
 
 ## 7. Limites et points de vigilance
 
@@ -128,14 +179,15 @@ RESULTATS_PHOTOS
    (reflets, salissures, angle extrême). Le VLM lit très bien un afficheur net. Sur
    une vraie photo, la lecture du code et l'état « clignotant » restent
    incertains, puisqu'une photo est instantanée.
-4. **Latence** : `qwen3-vl:8b` raisonne environ 2 700 tokens avant chaque réponse,
-   soit environ 150 s par appel sur la machine de test, qui partage Ollama avec un
-   autre projet. Une réponse V2 avec photo demande 2 appels (analyse puis
-   génération). Un modèle *instruct* sans raisonnement réduirait fortement ce
-   délai.
-5. **Clarification** : la règle d'ambiguïté (équipement inconnu et aucun code
+4. **Latence** : le tag `qwen3-vl:8b` raisonne environ 2 700 tokens avant chaque
+   réponse, soit environ 150 s par appel. Nous sommes passés à
+   `qwen3-vl:8b-instruct` : une réponse V2 avec photo prend maintenant **20 à 50 s**,
+   pour 2 à 3 appels (analyse, génération, éventuelle régénération).
+5. **Lecture des voyants** : le VLM lit très bien l'afficheur, mais il omet souvent de
+   lister les voyants allumés. Le code affiché reste le signal le plus fiable.
+6. **Clarification** : la règle d'ambiguïté (équipement inconnu et aucun code
    lisible) est volontairement simple. Le LLM peut aussi demander une
    clarification de lui-même.
-6. **Vérification du jeu de données** : elle est automatique par construction. La
+7. **Vérification du jeu de données** : elle est automatique par construction. La
    pertinence des reformulations LLM doit être contrôlée sur un échantillon par un
    humain avant de s'appuyer sur ces chiffres.
