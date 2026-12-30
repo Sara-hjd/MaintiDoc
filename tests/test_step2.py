@@ -64,3 +64,16 @@ def test_placeholder_values_are_normalised():
                       indicators=[Indicator(color="orange", state="éteint", label="WARN")]))
     assert a.display_code is None and a.brand_model is None and a.indicators == []
     assert is_ambiguous(a)
+
+
+def test_citations_rebuilt_from_markers_when_list_is_empty():
+    from llm.multimodal_rag import _validate
+    from retrieval.retriever import Hit
+
+    hits = [Hit(text="Code E02 — Température d'huile excessive", score=1.0),
+            Hit(text="PR-CMP-06 Nettoyage du refroidisseur", score=0.5)]
+    ans = MaintiDocAnswer(answer="E02 : huile > 110 °C [S1]. Nettoyer [S2] puis [S1]. [S7]", citations=[],
+                          confidence="élevée", needs_clarification=False)
+    out = _validate(ans, len(hits), None, hits)
+    assert [c.source_id for c in out.citations] == ["S1", "S2"]          # S7 n'existe pas : ignoré
+    assert out.citations[0].quote.startswith("Code E02") and out.confidence == "élevée"

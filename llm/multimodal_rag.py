@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -20,9 +21,9 @@ from sqlalchemy import text as sa_text
 from config import settings
 from ingestion.vector_stores import get_engine
 from llm.photo_analyzer import analyze_photo, is_ambiguous, real_ambiguities, summary, to_queries
-from llm.schemas import MaintiDocAnswer, PhotoAnalysis
+from llm.schemas import Citation, MaintiDocAnswer, PhotoAnalysis
 from retrieval import reranker
-from retrieval.access import DEFAULT_ROLE
+from retrieval.access import DEFAULT_ROLE, allowed_levels
 from retrieval.retriever import Hit, format_context, search_images, search_similar_images, search_text
 
 log = logging.getLogger(__name__)
@@ -105,9 +106,45 @@ def retrieve_candidates(queries: list[str], role: str | None, family: str | None
     return [Hit(text=h.text, score=s, metadata=h.metadata) for s, h in ranked[:k]]
 
 
+CODE_RE = re.compile(r"^[A-Z]\d{2}$")
+
+
+def exact_code_hits(code: str, role: str | None, family: str | None) -> list[Hit]:
+    """Recherche LEXICALE exacte « Code E02 » (complément de la recherche dense, qui confond
+    facilement des codes voisins). Respecte le filtre de rôle et de famille."""
+    code = code.strip().upper()
+    if not CODE_RE.match(code):
+        return []
+    sql = f"SELECT text, metadata_ FROM data_{settings.text_table} WHERE text ~* :pat"
+    params: dict = {"pat": rf"Code {code}\y"}
+    levels = allowed_levels(role)
+    if levels is not None:
+        sql += " AND metadata_->>'access_level' = ANY(:levels)"
+        params["levels"] = levels
+    if family:
+        sql += " AND metadata_->>'family' = :fam"
+        params["fam"] = family
+    with get_engine().connect() as conn:
+        rows = conn.execute(sa_text(sql), params).all()
+    # le passage qui DÉTAILLE le code (titre « Code E02 — ») avant ceux qui le mentionnent
+    rows.sort(key=lambda r: 0 if re.search(rf"Code {code}\s*[—-]", r[0]) else 1)
+    return [Hit(text=r[0], score=1.0, metadata=dict(r[1]) | {"exact_match": code}) for r in rows[:2]]
+
+
 # ----------------------------------------------------------------- génération
-def _validate(ans: MaintiDocAnswer, n_sources: int, analysis: PhotoAnalysis | None) -> MaintiDocAnswer:
+def _cited_ids(text: str) -> list[str]:
+    return list(dict.fromkeys(f"S{m}" for m in re.findall(r"\[S(\d+)\]", text)))
+
+
+def _validate(ans: MaintiDocAnswer, n_sources: int, analysis: PhotoAnalysis | None,
+              hits: list[Hit] | None = None) -> MaintiDocAnswer:
     valid = {f"S{i}" for i in range(1, n_sources + 1)}
+    if not ans.citations and hits:
+        # le modèle a cité [Sx] dans le texte sans remplir la liste : on la reconstruit
+        for sid in _cited_ids(ans.answer):
+            i = int(sid[1:])
+            if 1 <= i <= len(hits):
+                ans.citations.append(Citation(source_id=sid, quote=" ".join(hits[i - 1].text.split())[:160]))
     kept = [c for c in ans.citations if c.source_id.strip("[] ") in valid]
     if len(kept) < len(ans.citations):
         ans.uncertainties.append("Certaines citations ne correspondaient à aucune source et ont été retirées.")
@@ -170,12 +207,25 @@ def answer_v2(question: str, photo_path: str | None = None, role: str = DEFAULT_
     t0 = time.time()
     visual = any(w in question.lower() for w in ("figure", "schéma", "schema", "coupe", "vue"))
     candidates = retrieve_candidates(queries, role, family, k=k_candidates, with_images=visual)
-    rerank_query = " ".join(queries[:2])
-    hits = reranker.rerank(rerank_query, candidates, model=rerank_model, top_n=top_n)
+    code = analysis.display_code if analysis and analysis.display_code else None
+    pinned = exact_code_hits(code, role, family) if code else []
+    pinned_keys = {_key(h) for h in pinned}
+    candidates = [h for h in candidates if _key(h) not in pinned_keys]
+    # requête de reranking : celle du code affiché si elle existe (la plus discriminante)
+    rerank_query = next((q for q in queries if code and code in q), queries[0])
+    hits = pinned + reranker.rerank(rerank_query, candidates, model=rerank_model, top_n=top_n - len(pinned))
     t["recherche_rerank_s"] = round(time.time() - t0, 1)
 
     t0 = time.time()
-    ans = _validate(generate(question, hits, analysis, evidence), len(hits), analysis)
+    ans = _validate(generate(question, hits, analysis, evidence), len(hits), analysis, hits)
+    if not ans.citations and not ans.needs_clarification:
+        # Réponse non vérifiable : une seule régénération avec un rappel explicite de citer
+        retry = generate(question + "\n\nIMPORTANT : chaque phrase de ta réponse doit se terminer par sa "
+                                    "source entre crochets, par exemple [S1].", hits, analysis, evidence)
+        retry = _validate(retry, len(hits), analysis, hits)
+        if retry.citations:
+            ans = retry
+            t["regeneration_citations"] = True
     if analysis is not None:
         for amb in real_ambiguities(analysis):
             if amb not in ans.uncertainties:
