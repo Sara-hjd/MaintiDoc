@@ -1,0 +1,11 @@
+# Identité visuelle de MaintiDoc : bleu industriel et orange sécurité.
+[theme]
+base = "light"
+primaryColor = "#E8590C"
+backgroundColor = "#F6F8FB"
+secondaryBackgroundColor = "#E9EEF5"
+textColor = "#1B2638"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

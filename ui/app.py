@@ -83,6 +83,73 @@ FAMILY_LABEL = {"compresseur": "🌀 Compresseur AERIS CV-37", "pompe": "💧 Po
                 "general": "📋 Documents généraux", "demo": "📄 Article de démonstration (Partie I)", None: "📄 Autres"}
 CONF_BADGE = {"élevée": "🟢 Confiance élevée", "moyenne": "🟠 Confiance moyenne", "faible": "🔴 Confiance faible"}
 
+# profil affiché selon le rôle : avatar, couleur et conseil d'accueil
+ROLE_PROFILE = {
+    "operateur": {"avatar": "👷", "color": "#2F7D6D", "title": "Opérateur",
+                  "tip": "Posez vos questions et joignez une photo du panneau. La création d'un ticket "
+                         "devra être validée par un technicien."},
+    "technicien": {"avatar": "🧑‍🔧", "color": "#1F5FA8", "title": "Technicien de maintenance",
+                   "tip": "Vous pouvez consulter l'historique des équipements et valider les brouillons "
+                          "de tickets préparés par l'assistant."},
+    "electricien": {"avatar": "⚡", "color": "#B7791F", "title": "Électricienne habilitée",
+                    "tip": "Votre habilitation donne accès aux schémas électriques 🔒, invisibles pour "
+                           "les autres rôles."},
+    "responsable": {"avatar": "🧑‍💼", "color": "#7A3E9D", "title": "Responsable maintenance",
+                    "tip": "Vous voyez l'ensemble du parc et de ses tickets ouverts, et vous pouvez "
+                           "valider tous les brouillons."},
+}
+FAMILY_ICON = {"compresseur": "🌀", "pompe": "💧"}
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+        "novembre", "décembre"]
+
+CSS = """
+<style>
+.block-container {padding-top: 3.2rem;}
+.md-hero {background: linear-gradient(120deg, #13294B 0%, #1F5FA8 65%, #2B7BBF 100%); color: #fff;
+  border-radius: 18px; padding: 1.4rem 1.8rem; margin-bottom: 1.2rem; position: relative; overflow: hidden;
+  box-shadow: 0 6px 20px rgba(19, 41, 75, .18);}
+.md-hero::after {content: "⚙"; position: absolute; right: -10px; top: -38px; font-size: 170px;
+  opacity: .08; color: #fff;}
+.md-hero h1 {color: #fff; font-size: 1.75rem; margin: 0 0 .15rem 0; padding: 0;}
+.md-hero .sub {opacity: .85; font-size: .95rem;}
+.md-chips {margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .45rem;}
+.md-chip {background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+  padding: .2rem .75rem; font-size: .82rem;}
+.md-chip.alert {background: #E8590C; border-color: #E8590C;}
+.md-tip {border-left: 4px solid var(--role-color); background: #fff; border-radius: 0 10px 10px 0;
+  padding: .6rem 1rem; margin: 0 0 1rem 0; font-size: .92rem; box-shadow: 0 1px 4px rgba(0,0,0,.05);}
+.md-user {display: flex; align-items: center; gap: .75rem; background: #fff; border-radius: 14px;
+  padding: .7rem .8rem; margin: .4rem 0 .6rem 0; box-shadow: 0 1px 4px rgba(0,0,0,.06);}
+.md-avatar {width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; color: #fff; font-size: 1.05rem; flex-shrink: 0;}
+.md-user .name {font-weight: 600; line-height: 1.2;}
+.md-badge {display: inline-block; font-size: .72rem; padding: .05rem .5rem; border-radius: 999px; color: #fff;
+  margin-top: .15rem;}
+.md-brand {display: flex; align-items: center; gap: .6rem; margin-bottom: .2rem;}
+.md-logo {width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #13294B, #1F5FA8);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;}
+.md-brand .t {font-size: 1.35rem; font-weight: 800; color: #13294B; letter-spacing: -.3px;}
+.md-brand .t span {color: #E8590C;}
+.md-section {font-weight: 700; color: #13294B; margin: .4rem 0 .5rem 0; font-size: 1.02rem;}
+.md-eq {background: #fff; border-radius: 14px; padding: .8rem .9rem; height: 100%;
+  border-top: 4px solid #1F5FA8; box-shadow: 0 1px 6px rgba(0,0,0,.06); font-size: .84rem;}
+.md-eq.warn {border-top-color: #E8590C;}
+.md-eq .id {font-weight: 800; font-size: 1.02rem; color: #13294B;}
+.md-eq .site {color: #5B6B80; margin-bottom: .35rem;}
+.md-eq .row {margin-top: .2rem;}
+.md-eq .pill {display: inline-block; background: #FDE8DC; color: #B4410A; border-radius: 6px;
+  padding: 0 .4rem; font-weight: 600; font-size: .76rem; margin-top: .35rem;}
+.md-eq .pill.ok {background: #E3F4EC; color: #23774F;}
+.md-eq .pill.mine {background: #E3ECF8; color: #1F5FA8;}
+.md-footer {color: #7A8799; font-size: .76rem; text-align: center; margin-top: .6rem;}
+[data-testid="stSidebar"] {border-right: 1px solid #DCE3EC;}
+.stButton > button {border-radius: 10px;}
+[data-testid="stChatMessage"] {background: #fff; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.05);}
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
+
 # ----------------------------------------------------------------- état
 for key, default in {"history": [], "pending": None, "queued": None, "thread_id": str(uuid.uuid4()),
                      "photo_round": 0}.items():
@@ -133,6 +200,46 @@ def _test_photos() -> list[dict]:
         return []
 
 
+@st.cache_data(ttl=30, show_spinner=False)
+def fleet() -> list[dict]:
+    """Parc d'équipements lu dans la GMAO (lecture seule) : heures, dernière intervention, tickets ouverts."""
+    from gmao.db import connect, init_db
+    try:
+        init_db()
+        with connect() as c:
+            eqs = [dict(r) for r in c.execute("SELECT * FROM equipment ORDER BY equipment_id")]
+            for e in eqs:
+                eid = e["equipment_id"]
+                e["open_tickets"] = c.execute("SELECT COUNT(*) FROM tickets WHERE equipment_id=? AND status='ouvert'",
+                                              (eid,)).fetchone()[0]
+                last = c.execute("SELECT date, code, technician FROM interventions WHERE equipment_id=? "
+                                 "ORDER BY date DESC LIMIT 1", (eid,)).fetchone()
+                e["last"] = dict(last) if last else None
+                rec = c.execute("SELECT code FROM interventions WHERE equipment_id=? AND code IS NOT NULL "
+                                "GROUP BY code HAVING COUNT(*) >= 2", (eid,)).fetchone()
+                e["recurring"] = rec[0] if rec else None
+                e["techs"] = [r[0] for r in c.execute("SELECT DISTINCT technician FROM interventions "
+                                                      "WHERE equipment_id=?", (eid,))]
+        return eqs
+    except Exception:
+        return []
+
+
+def first_name(uid: str) -> str:
+    return USERS[uid]["name"].split(" (")[0]
+
+
+def date_fr() -> str:
+    from datetime import date
+    d = date.today()
+    return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]} {d.year}"
+
+
+def greeting() -> str:
+    from datetime import datetime
+    return "Bonsoir" if datetime.now().hour >= 18 else "Bonjour"
+
+
 def friendly_error(exc: Exception) -> str:
     msg = str(exc)
     low = msg.lower()
@@ -149,13 +256,20 @@ def friendly_error(exc: Exception) -> str:
 
 # ----------------------------------------------------------------- barre latérale
 with st.sidebar:
-    st.title("🛠️ MaintiDoc")
-    st.caption("Assistant documentaire pour techniciens de maintenance")
+    st.markdown('<div class="md-brand"><div class="md-logo">🛠️</div>'
+                '<div class="t">Mainti<span>Doc</span></div></div>', unsafe_allow_html=True)
+    st.caption("Votre assistant de maintenance : documentation, photos et tickets")
 
     user_id = st.selectbox("👤 Utilisateur connecté", list(USERS), index=1,
                            format_func=lambda u: USERS[u]["name"])
     role = USERS[user_id]["role"]
+    profile = ROLE_PROFILE[role]
     can_approve = role in ("technicien", "electricien", "responsable")
+    initials = "".join(p[0] for p in first_name(user_id).split()[:2]).upper()
+    st.markdown(f'<div class="md-user"><div class="md-avatar" style="background:{profile["color"]}">{initials}</div>'
+                f'<div><div class="name">{first_name(user_id)}</div>'
+                f'<span class="md-badge" style="background:{profile["color"]}">{profile["avatar"]} '
+                f'{profile["title"]}</span></div></div>', unsafe_allow_html=True)
     st.caption(f"Accès aux documents : {', '.join(LEVEL_LABEL[x] for x in ROLE_LEVELS[role])}  \n"
                f"Approbation de tickets : {'✅ autorisée' if can_approve else '⛔ non autorisée'}")
 
@@ -216,6 +330,8 @@ with st.sidebar:
 
     st.caption(f"LLM : `{settings.llm_model}` · Embeddings : `{Path(settings.text_embed_model).name}` · "
                f"CLIP : `{settings.clip_model}`")
+    st.markdown('<div class="md-footer">MaintiDoc · réalisé par Sara Hajdaoui<br>ENSET Mohammedia · 2026</div>',
+                unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------- rendu des messages
@@ -278,7 +394,7 @@ def _render_v2(v2: dict) -> None:
 
 
 def _render_message(msg: dict) -> None:
-    with st.chat_message(msg["role"], avatar="🧑‍🔧" if msg["role"] == "user" else "🛠️"):
+    with st.chat_message(msg["role"], avatar=msg.get("avatar", "🧑‍🔧") if msg["role"] == "user" else "🛠️"):
         if msg.get("photo") and Path(msg["photo"]).exists():
             st.image(msg["photo"], width=300)
         if msg.get("error"):
@@ -413,6 +529,53 @@ def process(question: str, photo_path: str | None) -> dict:
 
 
 # ----------------------------------------------------------------- page principale
+def _render_welcome() -> None:
+    """Bandeau d'accueil personnalisé : prénom, rôle, date et état du parc vu par l'utilisateur."""
+    from html import escape
+    eqs = fleet()
+    mine = [e for e in eqs if user_id in e["techs"]]
+    open_total = sum(e["open_tickets"] for e in eqs)
+    watch = [e for e in eqs if e["recurring"]]
+    chips = [f'<span class="md-chip">{profile["avatar"]} {profile["title"]}</span>',
+             f'<span class="md-chip">🏭 {len(eqs)} équipements suivis</span>']
+    if mine and role != "responsable":
+        chips.append(f'<span class="md-chip">🔧 {len(mine)} avec vos interventions</span>')
+    chips.append(f'<span class="md-chip{" alert" if open_total else ""}">🎫 {open_total} ticket(s) ouvert(s)</span>')
+    if watch:
+        chips.append(f'<span class="md-chip alert">⚠️ {len(watch)} défaut(s) récidivant(s)</span>')
+    st.markdown(f'<div class="md-hero"><h1>{greeting()} {escape(first_name(user_id))} 👋</h1>'
+                f'<div class="sub">{date_fr().capitalize()} · que puis-je faire pour vous aujourd\'hui ?</div>'
+                f'<div class="md-chips">{"".join(chips)}</div></div>', unsafe_allow_html=True)
+    if st.session_state.history or not eqs:
+        return
+    st.markdown(f'<div class="md-tip" style="--role-color:{profile["color"]}">💡 {profile["tip"]}</div>',
+                unsafe_allow_html=True)
+    st.markdown('<div class="md-section">🏭 Votre parc en un coup d\'œil</div>', unsafe_allow_html=True)
+    cols = st.columns(len(eqs))
+    for col, e in zip(cols, eqs):
+        last = e["last"]
+        pills = []
+        if e["recurring"]:
+            pills.append(f'<span class="pill">⚠️ {escape(e["recurring"])} récidivant</span>')
+        if e["open_tickets"]:
+            pills.append(f'<span class="pill">🎫 {e["open_tickets"]} ticket ouvert</span>')
+        if user_id in e["techs"] and role != "responsable":
+            pills.append('<span class="pill mine">🔧 vos interventions</span>')
+        if not (e["recurring"] or e["open_tickets"]):
+            pills.append('<span class="pill ok">✅ RAS</span>')
+        last_txt = (escape("/".join(reversed(last["date"].split("-")))) + (f' · {escape(last["code"])}' if last["code"] else " · préventive")
+                    if last else "aucune")
+        hours = f'{e["hours"]:,}'.replace(",", "\u202f")
+        col.markdown(f'<div class="md-eq{" warn" if e["recurring"] or e["open_tickets"] else ""}">'
+                     f'<div class="id">{FAMILY_ICON.get(e["family"], "⚙️")} {escape(e["equipment_id"])}</div>'
+                     f'<div class="site">{escape(e["site"])}</div>'
+                     f'<div class="row">{escape(e["model"])} · {hours} h</div>'
+                     f'<div class="row">Dernière intervention : {last_txt}</div>{" ".join(pills)}</div>',
+                     unsafe_allow_html=True)
+    st.write("")
+
+
+_render_welcome()
 st.header(MODES[mode]["label"])
 st.caption(MODES[mode]["desc"])
 
@@ -453,7 +616,7 @@ for m in st.session_state.history:
     _render_message(m)
 _render_approval_panel()
 
-typed = st.chat_input("Votre question… (ex. Que signifie le code E02 sur CMP-101 ?)",
+typed = st.chat_input(f"{first_name(user_id)}, votre question… (ex. Que signifie le code E02 sur CMP-101 ?)",
                       disabled=bool(st.session_state.pending))
 if st.session_state.pending:
     st.caption("Validez ou refusez le brouillon de ticket avant de poser une nouvelle question.")
@@ -468,7 +631,8 @@ elif typed:
 
 if job:
     question, photo_path = job
-    st.session_state.history.append({"role": "user", "content": question, "photo": photo_path})
+    st.session_state.history.append({"role": "user", "content": question, "photo": photo_path,
+                                     "avatar": profile["avatar"]})
     _render_message(st.session_state.history[-1])
     with st.chat_message("assistant", avatar="🛠️"):
         reply = process(question, photo_path)

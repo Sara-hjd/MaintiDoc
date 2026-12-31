@@ -127,3 +127,15 @@ def test_errors_are_readable(calls, monkeypatch):
     at.chat_input[0].set_value("E02 ?").run()
     assert any("Ollama" in e.value for e in at.error)
     assert not at.exception
+
+
+@pytest.mark.parametrize("user,name,marker", [("tech.amine", "Amine", "Technicien de maintenance"),
+                                              ("elec.sara", "Sara", "schémas électriques"),
+                                              ("op.yassine", "Yassine", "validée par un technicien")])
+def test_welcome_is_personalised_for_the_connected_user(calls, user, name, marker):
+    at = app("v3", user=user)
+    html = " ".join(m.value for m in at.markdown)
+    assert not at.exception
+    assert f"{name} 👋" in html and marker in html
+    assert "CMP-101" in html and "Votre parc" in html          # parc lu dans la GMAO
+    assert name in at.chat_input[0].placeholder
