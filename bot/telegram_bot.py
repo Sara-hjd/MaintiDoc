@@ -116,6 +116,9 @@ async def start_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         me = await api(update, "GET", "/v1/me")
         status = f"✅ Compte lié : {me['name']} (rôle {me['role']})."
     except RuntimeError:
+        # trace pour l'administrateur (identifiant numérique uniquement, aucun contenu de message)
+        log.info("Compte non lié : telegram:%s — à lier avec : python -m api.store link telegram %s <utilisateur>",
+                 uid, uid)
         status = (f"🔒 Compte non lié. Communiquez cet identifiant à l'administrateur : {uid}\n"
                   f"(commande admin : python -m api.store link telegram {uid} <utilisateur>)")
     except httpx.HTTPError:
